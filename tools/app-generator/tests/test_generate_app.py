@@ -82,6 +82,9 @@ class GeneratorTests(unittest.TestCase):
 
             todo_text = (app_dir / "TODO.md").read_text(encoding="utf-8")
             self.assertIn('include(":apps:premium-counter:app")', todo_text)
+            self.assertIn("./gradlew :apps:premium-counter:app:assembleDebug", todo_text)
+            self.assertIn("./gradlew :apps:premium-counter:app:updateDebugScreenshotTest", todo_text)
+            self.assertIn("./gradlew :apps:premium-counter:app:validateDebugScreenshotTest", todo_text)
 
 
 if __name__ == "__main__":

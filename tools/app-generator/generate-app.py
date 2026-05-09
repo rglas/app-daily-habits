@@ -127,7 +127,12 @@ def write_todo(app_dir: Path, slug: str) -> None:
                 "",
                 "2. Verify `applicationId`, display name, and app-specific copy.",
                 "3. Add privacy links, support links, and release config.",
-                "4. Run `./gradlew test` and `./gradlew :apps:template-app:app:assembleDebug`.",
+                (
+                    "4. Run `./gradlew test`, "
+                    f"`./gradlew :apps:{slug}:app:assembleDebug`, and "
+                    f"`./gradlew :apps:{slug}:app:validateDebugScreenshotTest` "
+                    f"after recording references with `./gradlew :apps:{slug}:app:updateDebugScreenshotTest`."
+                ),
                 "5. Verify managed-file manifest before publishing.",
                 "",
             ],

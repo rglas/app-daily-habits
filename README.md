@@ -120,4 +120,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 6: complete (checkpoint). App generator now scaffolds real `apps/<slug>/**` module trees from `apps/template-app/**` with package rewrite and include-line output.
 - Milestone 7: complete (checkpoint). Bootstrap delivery artifacts and missing architecture ADRs are now present.
 - Milestone 8: complete (checkpoint). Added foundation `security-api`, `network-api`, and `common-model` modules with tests.
-- Next milestone: quality hardening (template UI/screenshot tests + stronger release/sync guardrail checks).
+- Milestone 9: complete (checkpoint). Added template screenshot-test coverage and Gradle-enforced release/sync guardrail checks.
+- Next milestone: foundation depth follow-up (datastore + app-agnostic navigation foundations).

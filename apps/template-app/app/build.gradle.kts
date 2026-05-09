@@ -1,10 +1,12 @@
 plugins {
     id("appfactory.android.application")
     id("appfactory.android.compose")
+    alias(libs.plugins.android.compose.screenshot)
 }
 
 android {
     namespace = "de.robertglas.apps.template.app"
+    experimentalProperties["android.experimental.enableScreenshotTest"] = true
 
     defaultConfig {
         applicationId = "de.robertglas.apps.template"
@@ -30,5 +32,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.coroutines.core)
+    screenshotTestImplementation(libs.screenshot.validation.api)
+    screenshotTestImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.kotlinx.coroutines.test)
 }
