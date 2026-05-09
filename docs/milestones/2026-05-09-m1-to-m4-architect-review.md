@@ -2,7 +2,7 @@
 
 ## Verdict
 
-Overall status: **on track**, with one operational blocker still open for Milestone 4 closure.
+Overall status: **on track** and Milestone 4 closure is verified.
 
 ## Milestone-by-Milestone Assessment
 
@@ -15,9 +15,9 @@ Overall status: **on track**, with one operational blocker still open for Milest
 3. Milestone 3 (template sync + PR creation): **on track / complete**
 - `.appfactory` metadata and managed-file boundary approach are documented and reflected in status.
 
-4. Milestone 4 (fleet sync orchestration): **on track but not fully closed**
+4. Milestone 4 (fleet sync orchestration): **on track / complete**
 - Design/plan and resumable orchestration work exist.
-- Remaining closure item: live service restart + end-to-end run verification on published apps.
+- Live service restart + end-to-end run verification completed (see milestone 4 operational closure record).
 
 ## Critical Review Comments Addressed During This Pass
 
@@ -35,5 +35,5 @@ Overall status: **on track**, with one operational blocker still open for Milest
 
 ## Remaining Risks
 
-- Milestone 4 production closure still depends on live backend restart and E2E fleet run verification.
+- Remaining milestone risk is no longer closure readiness; it is release hardening depth (reporting, tests, operational guardrails).
 - Bootstrap prompt delivery artifacts are still incomplete (bootstrap report, final delivery report, remaining ADR set).

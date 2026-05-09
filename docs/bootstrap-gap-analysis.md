@@ -19,7 +19,6 @@ What is strong today:
 What is not yet true:
 
 - Several foundation modules from the bootstrap prompt are still only planned, not implemented.
-- Bootstrap/final delivery reports and the ADR set requested by the prompt are incomplete.
 
 ## Acceptance Matrix
 
@@ -45,9 +44,9 @@ What is not yet true:
 | Architecture docs | Done | Architecture, roadmap, security, quality, billing, and product-ID docs exist. |
 | AI agent instructions | Done | `AGENTS.md` exists with platform rules. |
 | App generator skeleton | Partial | `tools/app-generator/` now clones and rewrites template modules into `apps/<slug>/**`; `settings.gradle.kts` registration is still manual by design. |
-| Bootstrap report | Missing | `docs/BOOTSTRAP_REPORT.md` is not present. |
-| Final delivery report | Missing | `docs/FINAL_BOOTSTRAP_DELIVERY_REPORT.md` is not present. |
-| ADR set from bootstrap prompt | Partial | Billing ADR exists; repository/modularization/design-system/template-app/AI workflow ADRs are missing. |
+| Bootstrap report | Done | `docs/BOOTSTRAP_REPORT.md` exists and captures environment, assumptions, risks, and verification commands. |
+| Final delivery report | Done | `docs/FINAL_BOOTSTRAP_DELIVERY_REPORT.md` exists with build/run/generator status and deferred tasks. |
+| ADR set from bootstrap prompt | Done | Repository/modularization/foundation/design-system/template-app/AI-workflow ADRs are documented (plus billing ADR). |
 | No secrets in repo | Done | No generated secrets were found during this review. |
 
 ## Template App Quality Assessment
@@ -64,12 +63,12 @@ Remaining golden-path gaps:
 
 ## Recommended Next Milestone
 
-Milestone 6 should focus on **Delivery Artifacts and Missing ADRs**.
+Milestone 7 should focus on **Foundation Depth and Quality Hardening**.
 
 Remaining scope:
 
-- Add missing foundation abstractions only when required by generated apps (`security`, `network`, and `common/model` first).
-- Add bootstrap and final delivery reports after implementation/verification checkpoints.
-- Add the remaining ADR set requested by the bootstrap target.
+- Expand foundation module coverage based on generated-app demand (`security`, `network`, and `common/model` first).
+- Add UI/screenshot testing for template screens.
+- Continue fleet release/sync hardening and reporting quality.
 
 Do not start real billing, real auth, real analytics providers, or real network integrations in this milestone.

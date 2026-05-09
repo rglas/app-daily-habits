@@ -86,10 +86,16 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 ## Key Documentation
 
 - [Architecture](docs/architecture.md)
+- [Foundation Kit](docs/FOUNDATION_KIT.md)
+- [Design System](docs/DESIGN_SYSTEM.md)
 - [Billing and Premium Entitlements](docs/billing-entitlements.md)
 - [Product ID Conventions](docs/product-id-conventions.md)
 - [Security Baseline](docs/security-baseline.md)
 - [Quality Gates](docs/quality-gates.md)
+- [CI/CD](docs/CI_CD.md)
+- [AI Coder Guide](docs/AI_CODER_GUIDE.md)
+- [Bootstrap Report](docs/BOOTSTRAP_REPORT.md)
+- [Final Delivery Report](docs/FINAL_BOOTSTRAP_DELIVERY_REPORT.md)
 - [Roadmap](docs/roadmap.md)
 - [Bootstrap Gap Analysis](docs/bootstrap-gap-analysis.md)
 - [ADR: Free-to-install apps with in-app Premium entitlements](docs/adr/ADR-001-free-app-with-premium-entitlements.md)
@@ -109,7 +115,7 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 1.5: complete. The skeleton is standardized on Android API 36 and JDK 21.
 - Milestone 2: complete. Generated apps can be built, emulator-smoked, published to GitHub, and registered in the fleet registry.
 - Milestone 3: complete. Published app repos carry `.appfactory` metadata and managed-file manifests; template sync pushes managed-file branches and creates sync PRs.
-- Milestone 4: in progress. Fleet sync orchestration can trigger template sync PR creation across published apps with resumable run tracking.
+- Milestone 4: complete. Fleet sync orchestration is running with resumable run tracking and verified live PR creation after service restart.
 - Milestone 5: complete. Template app golden path now exists as modular `apps/template-app/**` modules with Home, Onboarding, Settings/Privacy, fake repository, use cases, app state holder, and tests.
 - Milestone 6: complete (checkpoint). App generator now scaffolds real `apps/<slug>/**` module trees from `apps/template-app/**` with package rewrite and include-line output.
-- Next milestone: complete live fleet verification/restart rollout for Milestone 4, then finish bootstrap delivery artifacts and missing ADR set.
+- Next milestone: finish bootstrap delivery artifacts and missing ADR set, then harden release/update guardrails.
