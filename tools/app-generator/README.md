@@ -10,6 +10,7 @@ Current scope:
 - write a `TODO.md` with manual follow-up work
 
 It does not yet copy or rename the template app modules. That belongs in the next generator milestone after the template app module layout is finalized.
+It does not yet copy or rename the template app modules. The module layout is now finalized, so this is the next generator milestone.
 
 Usage:
 

@@ -1,0 +1,34 @@
+plugins {
+    id("appfactory.android.application")
+    id("appfactory.android.compose")
+}
+
+android {
+    namespace = "de.robertglas.apps.template.app"
+
+    defaultConfig {
+        applicationId = "de.robertglas.apps.template"
+    }
+}
+
+dependencies {
+    implementation(project(":apps:template-app:config"))
+    implementation(project(":apps:template-app:data:local"))
+    implementation(project(":apps:template-app:data:repository"))
+    implementation(project(":apps:template-app:domain:model"))
+    implementation(project(":apps:template-app:domain:usecase"))
+    implementation(project(":apps:template-app:feature:home"))
+    implementation(project(":apps:template-app:feature:onboarding"))
+    implementation(project(":apps:template-app:feature:settings"))
+    implementation(project(":apps:template-app:navigation"))
+    implementation(project(":foundation:analytics-api"))
+    implementation(project(":foundation:config"))
+    implementation(project(":foundation:preferences-api"))
+    implementation(project(":design-system:components"))
+    implementation(project(":design-system:theme"))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.kotlinx.coroutines.core)
+    testImplementation(libs.kotlinx.coroutines.test)
+}

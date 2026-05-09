@@ -25,6 +25,7 @@ javac -version
 ./gradlew --version
 ./gradlew clean build
 ./gradlew :sample-app:assembleDebug
+./gradlew :apps:template-app:app:assembleDebug
 ./gradlew test
 git diff --check
 git status

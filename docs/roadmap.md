@@ -47,11 +47,12 @@ This roadmap reflects the target Android app platform direction and the staged b
 
 ### Phase 6.5: Template App Golden Path
 
-- Promote the current sample app into a full template app under `apps/template-app/**` or document the intentional module naming decision.
-- Add Home, Onboarding, and Settings/Privacy screens that use the design system and foundation abstractions.
-- Add app domain, use-case, fake repository, local data, navigation, and config modules.
-- Add the repo-local `tools/app-generator/` skeleton for creating new app folders.
-- Add bootstrap delivery reports and missing ADRs for repository strategy, modularization, foundation kit, design system, template app, and AI-coder workflow.
+- Status: complete.
+- Modular template app now exists under `apps/template-app/**`.
+- Home, Onboarding, and Settings/Privacy screens use design-system and foundation abstractions.
+- App domain, use-case, fake repository, local data, navigation, and config modules are in place with unit tests.
+- Repo-local `tools/app-generator/` skeleton exists for creating new app folders.
+- Remaining follow-up moved to Phase 7 and generator enhancement work.
 
 ### Phase 7: Platform Release Hardening
 

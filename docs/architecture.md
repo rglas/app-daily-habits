@@ -23,6 +23,7 @@ Use a hybrid modular architecture:
 - Design system modules for tokens, themes, components, templates, previews, and screenshot tests.
 - Feature packs for reusable product capabilities.
 - App-specific modules for app-only behavior and screens.
+- Reference template app modules under `apps/template-app/**` as the generated-app baseline shape.
 - API/implementation splits only where provider replacement, security control, or test isolation is valuable.
 
 Foundation modules must not depend on app-specific or feature-specific modules. Design system modules must not contain business, billing, or entitlement logic.

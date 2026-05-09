@@ -19,6 +19,7 @@ This seed contains the first Android platform skeleton:
 - Minimal design-system modules.
 - Placeholder billing and entitlement API modules without real provider dependencies.
 - Runnable `sample-app` Compose shell.
+- Runnable modular template app under `apps/template-app/**` with app/domain/data/feature/navigation/config split.
 - Generator/publisher workflow that can create, test, publish, and register generated app repos.
 
 ## Toolchain
@@ -64,6 +65,7 @@ javac -version
 ./gradlew --version
 ./gradlew clean build
 ./gradlew :sample-app:assembleDebug
+./gradlew :apps:template-app:app:assembleDebug
 ./gradlew test
 git diff --check
 git status
@@ -108,5 +110,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 2: complete. Generated apps can be built, emulator-smoked, published to GitHub, and registered in the fleet registry.
 - Milestone 3: complete. Published app repos carry `.appfactory` metadata and managed-file manifests; template sync pushes managed-file branches and creates sync PRs.
 - Milestone 4: in progress. Fleet sync orchestration can trigger template sync PR creation across published apps with resumable run tracking.
-- Milestone 5: in progress. `sample-app` now includes the template-app golden-path slice: Home, Onboarding, Settings/Privacy, fake repository, app state holder/use cases, analytics/preferences abstractions, design-system state components, and app-generator skeleton.
-- Next milestone: extract `sample-app` into the target `apps/template-app/**` module layout, then continue fleet verification and release hardening.
+- Milestone 5: complete. Template app golden path now exists as modular `apps/template-app/**` modules with Home, Onboarding, Settings/Privacy, fake repository, use cases, app state holder, and tests.
+- Next milestone: continue fleet verification/restart rollout for Milestone 4 completion, then harden release/update guardrails.
