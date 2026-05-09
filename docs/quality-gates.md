@@ -1,0 +1,67 @@
+# Quality Gates
+
+Quality gates keep generated apps aligned with the shared platform architecture.
+
+## Before Merge
+
+- Code compiles.
+- Unit tests for changed behavior pass.
+- Lint/static analysis pass where configured.
+- New platform decisions that affect many apps have documentation and an ADR.
+- New modules follow dependency rules from [Architecture](architecture.md).
+- Provider SDKs are hidden behind platform abstractions for fleet-critical services.
+- Toolchain changes are documented and keep versions centralized in `gradle/libs.versions.toml`.
+- compileSdk, targetSdk, minSdk, AGP, Gradle, Kotlin, Compose, and JDK changes are never made silently.
+
+## Toolchain Verification
+
+Run these commands before reporting completion for build, SDK, or dependency work:
+
+```bash
+java -version
+javac -version
+./gradlew --version
+./gradlew clean build
+./gradlew :sample-app:assembleDebug
+./gradlew test
+git diff --check
+git status
+```
+
+On Windows, use the same commands with `.\gradlew.bat`.
+
+Expected policy:
+
+- Gradle runtime JDK is 21.
+- Java source/target compatibility is 17.
+- Kotlin JVM target is 17.
+- `compileSdk = 36`.
+- `targetSdk = 36`.
+- `minSdk = 26`.
+- If API 36 is missing, install `platforms;android-36` and `build-tools;36.0.0`.
+
+## Before Release
+
+- Release build succeeds.
+- Smoke tests pass on supported API levels.
+- Privacy policy, terms, support, and data deletion access are reachable where required.
+- Crash reporting and analytics behavior match consent policy.
+- Release signing and Play Store metadata are verified.
+
+## Billing / Premium Quality Gates
+
+Before merge:
+
+- Premium-gated features must have locked and unlocked tests.
+- Premium-only use cases must enforce entitlement checks.
+- UI-only premium hiding is not sufficient.
+- No billing provider API may be called directly from Compose screens.
+- Product IDs must come from app configuration.
+
+Before release:
+
+- Restore purchases path must be tested.
+- Pending purchase state must be tested.
+- Failed purchase state must be tested.
+- Premium revoked/refunded state must be tested when supported.
+- Paywall must not block legally required access to privacy policy, terms, support or data deletion.

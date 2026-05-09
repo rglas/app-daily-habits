@@ -1,0 +1,101 @@
+# Android App Factory Template
+
+Baseline repository for a scalable Android app platform that can generate and support many production Android apps from one foundation.
+
+The platform direction is documented in [android_app_platform_architecture_battle.md](android_app_platform_architecture_battle.md). The accepted model is a hybrid architecture:
+
+- A central platform repository with foundation modules, design system modules, Gradle convention plugins, generators, sample apps, architecture rules, and ADRs.
+- Generated app repositories that consume shared foundation artifacts and convention plugins by version.
+- A fleet registry that tracks app ownership, platform versions, release channels, signing mode, and critical feature flags.
+
+## Current Repository State
+
+This seed contains the first Android platform skeleton:
+
+- Gradle Kotlin DSL root project.
+- Version catalog at `gradle/libs.versions.toml`.
+- Included `build-logic` convention plugins.
+- Minimal foundation modules.
+- Minimal design-system modules.
+- Placeholder billing and entitlement API modules without real provider dependencies.
+- Runnable `sample-app` Compose shell.
+
+## Toolchain
+
+The Milestone 1.5 standard is:
+
+| Area | Value |
+|---|---|
+| Gradle runtime JDK | JDK 21 |
+| Java source/target bytecode | 17 |
+| Kotlin JVM target | 17 |
+| compileSdk | 36 |
+| targetSdk | 36 |
+| minSdk | 26 |
+| Android Gradle Plugin | Managed in `gradle/libs.versions.toml` |
+| Kotlin | Managed in `gradle/libs.versions.toml` |
+| Compose BOM | Managed in `gradle/libs.versions.toml` |
+
+The JDK that runs Gradle is not the same as the bytecode target. Gradle must run on JDK 21 for local and CI builds, while Android Java/Kotlin bytecode remains targeted to 17 for conservative device/runtime compatibility.
+
+Do not rely on a machine-default Java 8 or JDK 20 installation. Set `JAVA_HOME` to JDK 21 locally and configure CI to use JDK 21 before invoking Gradle.
+
+## Verification
+
+On Windows:
+
+```powershell
+java -version
+javac -version
+.\gradlew.bat --version
+.\gradlew.bat clean build
+.\gradlew.bat :sample-app:assembleDebug
+.\gradlew.bat test
+git diff --check
+git status
+```
+
+On Linux/macOS:
+
+```bash
+java -version
+javac -version
+./gradlew --version
+./gradlew clean build
+./gradlew :sample-app:assembleDebug
+./gradlew test
+git diff --check
+git status
+```
+
+## Default App Model
+
+Every generated app is free-to-install by default. Premium or Pro capabilities are unlocked inside the same app through future in-app purchases, subscriptions, or account-backed entitlements.
+
+The platform does not create separate Free and Pro apps by default. For example, use one package ID:
+
+```text
+de.robertglas.apps.opinionator
+```
+
+Do not create a paired `.pro` package ID unless a future accepted ADR explicitly changes the platform decision.
+
+## Key Documentation
+
+- [Architecture](docs/architecture.md)
+- [Billing and Premium Entitlements](docs/billing-entitlements.md)
+- [Product ID Conventions](docs/product-id-conventions.md)
+- [Security Baseline](docs/security-baseline.md)
+- [Quality Gates](docs/quality-gates.md)
+- [Roadmap](docs/roadmap.md)
+- [ADR: Free-to-install apps with in-app Premium entitlements](docs/adr/ADR-001-free-app-with-premium-entitlements.md)
+
+## Deferred Implementation
+
+The real billing implementation is out of scope for the current milestone. Future milestones may add:
+
+- `platform:billing-api`
+- `platform:entitlement`
+- `platform:paywall`
+- `platform:billing-googleplay`
+- optional RevenueCat or backend-backed entitlement validation
