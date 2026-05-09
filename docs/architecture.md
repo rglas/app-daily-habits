@@ -12,6 +12,7 @@ Platform repo + generated app repos + fleet registry
 
 - The platform repository owns reusable foundation modules, design system modules, Gradle convention plugins, generators, reference apps, documentation, and ADRs.
 - Generated app repositories own app-specific product code, branding, content, release configuration, and app-specific feature composition.
+- Published app repositories carry `.appfactory/appfactory.json` plus a managed-file manifest so future sync jobs can update only platform-owned files.
 - The fleet registry tracks each app repository, platform version, owner, signing mode, release channel, and important feature flags.
 
 ## Module Strategy

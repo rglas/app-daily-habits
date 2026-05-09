@@ -41,6 +41,7 @@ This roadmap reflects the target Android app platform direction and the staged b
 
 - Add a safe template-sync mechanism for generated app repos.
 - Update only files explicitly marked as generated or managed.
+- Record managed-file manifests in generated app repos so future sync runs have a stable boundary.
 - Keep app-specific code and repo history intact.
 - Open update PRs against existing app repos when the platform template changes.
 

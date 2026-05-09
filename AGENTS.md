@@ -8,6 +8,8 @@ This repository is the seed for an Android app platform intended to support 25-1
 - Shared foundation behavior belongs in versioned platform modules or documented future modules.
 - App-specific behavior belongs in generated app repositories or app-specific feature modules.
 - Follow the hybrid platform model documented in [docs/architecture.md](docs/architecture.md).
+- Published app repos must carry template metadata and a managed-file manifest under `.appfactory/`.
+- Template sync work must only update managed files and must never overwrite `apps/<slug>/**`.
 - Do not introduce a giant shared `core` module.
 - Do not couple app screens directly to provider SDKs for networking, analytics, logging, billing, auth, crash reporting, or sensitive storage.
 - Add or update an ADR for platform decisions that affect many generated apps.
@@ -21,6 +23,7 @@ This repository is the seed for an Android app platform intended to support 25-1
 - Keep Gradle, Android Gradle Plugin, Kotlin, Compose, AndroidX, and coroutines versions in `gradle/libs.versions.toml`.
 - Do not silently change compileSdk, targetSdk, minSdk, AGP, Gradle, Kotlin, Compose, or JDK versions.
 - Any toolchain version change must update `README.md`, `docs/architecture.md`, and `docs/quality-gates.md` when those files mention the affected versions.
+- Any template sync or repo publishing change must document the managed-file boundary and the repo recovery path.
 - Before reporting completion after toolchain work, run the documented verification commands or report the exact missing SDK/JDK/package that prevents them.
 
 ## Premium / Billing / Entitlement Rules

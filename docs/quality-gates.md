@@ -12,6 +12,8 @@ Quality gates keep generated apps aligned with the shared platform architecture.
 - Provider SDKs are hidden behind platform abstractions for fleet-critical services.
 - Toolchain changes are documented and keep versions centralized in `gradle/libs.versions.toml`.
 - compileSdk, targetSdk, minSdk, AGP, Gradle, Kotlin, Compose, and JDK changes are never made silently.
+- Template sync and generated-repo publishing changes must preserve app-specific code under `apps/<slug>/**`.
+- Published app repos should carry `.appfactory/appfactory.json` and `.appfactory/managed-files.txt` as the sync boundary metadata.
 
 ## Toolchain Verification
 
@@ -39,6 +41,7 @@ Expected policy:
 - `targetSdk = 36`.
 - `minSdk = 26`.
 - If API 36 is missing, install `platforms;android-36` and `build-tools;36.0.0`.
+- For template-sync work, verify that managed-file manifests exclude `apps/<slug>/**` and build outputs.
 
 ## Before Release
 
