@@ -105,5 +105,6 @@ The real billing implementation is out of scope for the current milestone. Futur
 
 - Milestone 1.5: complete. The skeleton is standardized on Android API 36 and JDK 21.
 - Milestone 2: complete. Generated apps can be built, emulator-smoked, published to GitHub, and registered in the fleet registry.
-- Milestone 3: in progress. Template sync design is checkpointed and generated repos now carry managed-file metadata for future update automation.
-- Next milestone: branch-based template synchronization and update automation for already-generated app repos.
+- Milestone 3: complete. Published app repos carry `.appfactory` metadata and managed-file manifests; template sync pushes managed-file branches and creates sync PRs.
+- Milestone 4: in progress. Fleet sync orchestration can trigger template sync PR creation across published apps with resumable run tracking.
+- Next milestone: fleet verification and release hardening for generated app repos.

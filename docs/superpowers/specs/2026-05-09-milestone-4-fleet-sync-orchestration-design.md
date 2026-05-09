@@ -54,7 +54,9 @@ Run statuses:
 - Fleet orchestration is sequential per run to keep the first implementation simple and predictable.
 - Each app item updates persisted state as it progresses.
 - Single-job sync fields (`sync_status`, `sync_pr_url`, `sync_pr_number`, etc.) continue to be updated on the underlying job record.
-- Resume operations retry only failed items, preserving completed/noop history.
+- Resume operations retry failed items, preserving completed/noop history.
+- If the service restarts while a fleet run is marked `running`, resume treats queued/running/failed items as incomplete and restarts only those items.
+- Sync branches are deterministic per app and template commit (`appfactory/template-sync/<slug>/<template-commit>`) so repeated orchestration calls do not create duplicate PRs for the same template update.
 
 ## Guardrails
 
