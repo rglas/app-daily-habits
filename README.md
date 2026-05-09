@@ -19,6 +19,7 @@ This seed contains the first Android platform skeleton:
 - Minimal design-system modules.
 - Placeholder billing and entitlement API modules without real provider dependencies.
 - Runnable `sample-app` Compose shell.
+- Generator/publisher workflow that can create, test, publish, and register generated app repos.
 
 ## Toolchain
 
@@ -99,3 +100,9 @@ The real billing implementation is out of scope for the current milestone. Futur
 - `platform:paywall`
 - `platform:billing-googleplay`
 - optional RevenueCat or backend-backed entitlement validation
+
+## Milestone Status
+
+- Milestone 1.5: complete. The skeleton is standardized on Android API 36 and JDK 21.
+- Milestone 2: complete. Generated apps can be built, emulator-smoked, published to GitHub, and registered in the fleet registry.
+- Next milestone: template synchronization and update automation for already-generated app repos.

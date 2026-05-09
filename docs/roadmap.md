@@ -32,8 +32,24 @@ This roadmap reflects the target Android app platform direction and the staged b
 ### Phase 5: Fleet Operations
 
 - Add fleet registry.
+- Publish generated app repos to GitHub.
+- Record published app repo URLs, commit SHAs, and fleet metadata.
 - Add automated dependency update PRs.
 - Add migration guides, compatibility tests, and security hotfix process.
+
+### Phase 6: Template Sync and App Update Automation
+
+- Add a safe template-sync mechanism for generated app repos.
+- Update only files explicitly marked as generated or managed.
+- Keep app-specific code and repo history intact.
+- Open update PRs against existing app repos when the platform template changes.
+
+### Phase 7: Platform Release Hardening
+
+- Add stronger repo/publish guardrails.
+- Add update verification for published app repos.
+- Improve fleet reporting and release gate visibility.
+- Track and enforce minimum supported platform versions.
 
 ## Billing / Premium Roadmap
 
@@ -73,4 +89,3 @@ This roadmap reflects the target Android app platform direction and the staged b
 - Requires user account.
 - Requires backend entitlement service.
 - Requires server-side purchase validation.
-
