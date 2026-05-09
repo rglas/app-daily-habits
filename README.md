@@ -111,4 +111,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 3: complete. Published app repos carry `.appfactory` metadata and managed-file manifests; template sync pushes managed-file branches and creates sync PRs.
 - Milestone 4: in progress. Fleet sync orchestration can trigger template sync PR creation across published apps with resumable run tracking.
 - Milestone 5: complete. Template app golden path now exists as modular `apps/template-app/**` modules with Home, Onboarding, Settings/Privacy, fake repository, use cases, app state holder, and tests.
-- Next milestone: continue fleet verification/restart rollout for Milestone 4 completion, then harden release/update guardrails.
+- Milestone 6: complete (checkpoint). App generator now scaffolds real `apps/<slug>/**` module trees from `apps/template-app/**` with package rewrite and include-line output.
+- Next milestone: complete live fleet verification/restart rollout for Milestone 4, then finish bootstrap delivery artifacts and missing ADR set.

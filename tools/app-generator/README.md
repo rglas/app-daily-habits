@@ -1,16 +1,17 @@
 # App Generator Skeleton
 
-This is the repository-local skeleton for creating future generated app folders.
+This is the repository-local generator for creating future app folders from the modular template app.
 
 Current scope:
 
-- validate app slugs
-- create `apps/<slug>/`
-- write a starter `README.md`
-- write a `TODO.md` with manual follow-up work
+- validate app slugs and package names
+- copy `apps/template-app/**` into `apps/<slug>/**`
+- rewrite package references and template app defaults
+- relocate Kotlin package directories to the new package path
+- write `README.md` and `TODO.md` in the generated app folder
+- print required `settings.gradle.kts` include lines
 
-It does not yet copy or rename the template app modules. That belongs in the next generator milestone after the template app module layout is finalized.
-It does not yet copy or rename the template app modules. The module layout is now finalized, so this is the next generator milestone.
+It does not auto-edit `settings.gradle.kts`; include lines are produced for manual review.
 
 Usage:
 

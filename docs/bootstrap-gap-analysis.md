@@ -44,7 +44,7 @@ What is not yet true:
 | Unit tests | Partial | Foundation/result and entitlement tests exist; template app config/repository/use-case/state-holder tests now exist. UI tests/screenshot tests are still missing. |
 | Architecture docs | Done | Architecture, roadmap, security, quality, billing, and product-ID docs exist. |
 | AI agent instructions | Done | `AGENTS.md` exists with platform rules. |
-| App generator skeleton | Partial | `tools/app-generator/` exists and creates placeholder app folders; it does not yet copy/rename template modules. |
+| App generator skeleton | Partial | `tools/app-generator/` now clones and rewrites template modules into `apps/<slug>/**`; `settings.gradle.kts` registration is still manual by design. |
 | Bootstrap report | Missing | `docs/BOOTSTRAP_REPORT.md` is not present. |
 | Final delivery report | Missing | `docs/FINAL_BOOTSTRAP_DELIVERY_REPORT.md` is not present. |
 | ADR set from bootstrap prompt | Partial | Billing ADR exists; repository/modularization/design-system/template-app/AI workflow ADRs are missing. |
@@ -59,16 +59,15 @@ Remaining golden-path gaps:
 - Richer loading/error paths driven by repository failure modes.
 - Dedicated ViewModel integration once lifecycle-viewmodel-compose is introduced in this template path.
 - Version/build information surfaced from generated build config values.
-- More complete app-generator copy/rename behavior for module scaffolding.
+- Optional follow-up: automatic or assisted `settings.gradle.kts` registration safeguards.
 - UI tests or screenshot tests for template screens.
 
 ## Recommended Next Milestone
 
-Milestone 6 should focus on **Generator Expansion and Delivery Artifacts**.
+Milestone 6 should focus on **Delivery Artifacts and Missing ADRs**.
 
 Remaining scope:
 
-- Expand `tools/app-generator/` so it can safely clone/rename template app modules and package IDs.
 - Add missing foundation abstractions only when required by generated apps (`security`, `network`, and `common/model` first).
 - Add bootstrap and final delivery reports after implementation/verification checkpoints.
 - Add the remaining ADR set requested by the bootstrap target.
