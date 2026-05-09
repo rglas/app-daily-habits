@@ -118,4 +118,6 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 4: complete. Fleet sync orchestration is running with resumable run tracking and verified live PR creation after service restart.
 - Milestone 5: complete. Template app golden path now exists as modular `apps/template-app/**` modules with Home, Onboarding, Settings/Privacy, fake repository, use cases, app state holder, and tests.
 - Milestone 6: complete (checkpoint). App generator now scaffolds real `apps/<slug>/**` module trees from `apps/template-app/**` with package rewrite and include-line output.
-- Next milestone: finish bootstrap delivery artifacts and missing ADR set, then harden release/update guardrails.
+- Milestone 7: complete (checkpoint). Bootstrap delivery artifacts and missing architecture ADRs are now present.
+- Milestone 8: complete (checkpoint). Added foundation `security-api`, `network-api`, and `common-model` modules with tests.
+- Next milestone: quality hardening (template UI/screenshot tests + stronger release/sync guardrail checks).

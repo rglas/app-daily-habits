@@ -10,10 +10,9 @@ This document maps the intended bootstrap modules to current implementation stat
 | `foundation:preferences-api` | Preferences abstraction | `PreferencesStore`, in-memory impl | Encrypted/production store | Coroutines/Flow | In-memory store tests |
 | `foundation:result` | Error/result modeling | typed result/error wrappers | Transport/provider coupling | Kotlin stdlib | Result mapping tests |
 | `foundation:testing` | Shared test utilities | test helpers/fakes | production runtime logic | JUnit/coroutines-test | Unit tests in consumers |
-| `foundation:core-common` | Common primitives | planned | implemented code | n/a | n/a (planned) |
-| `foundation:core-model` | Shared generic models | planned | implemented code | n/a | n/a (planned) |
-| `foundation:core-security` | Security abstractions | planned | provider-specific auth | n/a | n/a (planned) |
-| `foundation:core-network` | Network abstractions | planned | concrete networking clients | n/a | n/a (planned) |
+| `foundation:common-model` | Shared generic models | `AppId`, `UserId` | app-specific models | Kotlin stdlib | value-wrapper tests |
+| `foundation:security-api` | Secure storage abstraction | `SecureValueStore`, in-memory impl | provider-specific auth | Kotlin stdlib | store contract tests |
+| `foundation:network-api` | Connectivity abstraction | `NetworkMonitor`, mutable test impl | concrete networking clients | Coroutines/Flow | state-flow tests |
 | `foundation:core-datastore` | DataStore abstractions | planned | app business logic | n/a | n/a (planned) |
 | `foundation:core-navigation` | App-agnostic nav primitives | planned | app-specific routes | n/a | n/a (planned) |
 | `foundation:core-billing` | Billing abstractions | moved under `platform:*` | UI/provider coupling | n/a | covered in platform modules |
