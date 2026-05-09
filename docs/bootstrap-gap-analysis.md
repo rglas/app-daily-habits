@@ -18,11 +18,9 @@ What is strong today:
 
 What is not yet true:
 
-- The template app is not yet a feature-complete golden-path app.
+- The template app is not yet split into the full `apps/template-app/**` module tree.
 - There is no `apps/template-app/**` module tree in this repository.
-- There are no onboarding, settings/privacy, fake repository, app domain/use-case modules, or app-specific navigation modules in the template repo.
 - Several foundation modules from the bootstrap prompt are still only planned, not implemented.
-- The app generator skeleton lives operationally in the app-incubator workflow, not as `tools/app-generator/` in this repository.
 - Bootstrap/final delivery reports and the ADR set requested by the prompt are incomplete.
 
 ## Acceptance Matrix
@@ -36,19 +34,19 @@ What is not yet true:
 | Kotlin | Done | Kotlin is the default implementation language. |
 | Jetpack Compose | Done | Used in `sample-app` and design-system modules. |
 | Material 3 | Done | Design system wraps Material 3. |
-| Shared foundation modules | Partial | `config`, `logging-api`, `result`, and `testing` exist. Analytics, security, datastore, network, navigation, and common/model modules remain. |
-| Shared design system | Partial | Tokens, theme, and scaffold exist. Missing richer components, dark mode tokens, typography/spacing/shapes, preview and screenshot strategy. |
-| Template app | Partial | `sample-app` is a minimal shell, not the requested `apps/template-app` golden path. |
-| Sample feature | Missing | No separate feature modules yet. |
-| Fake repository | Missing | No template app repository/use-case/data layer yet. |
-| Settings/privacy screen | Missing | Not implemented in the template app. |
-| Onboarding flow | Missing | Not implemented in the template app. |
-| App-specific navigation module | Missing | Not implemented in the template app. |
+| Shared foundation modules | Partial | `analytics-api`, `config`, `logging-api`, `preferences-api`, `result`, and `testing` exist. Security, datastore implementation, network, navigation, and common/model modules remain. |
+| Shared design system | Partial | Tokens, theme, scaffold, button, card, state views, and settings row exist. Missing dark mode tokens, typography/spacing/shapes, preview and screenshot strategy. |
+| Template app | Partial | `sample-app` now demonstrates Home, Onboarding, Settings/Privacy, fake repository, use cases, and analytics/preferences abstractions. It is not yet split into `apps/template-app/**`. |
+| Sample feature | Partial | Implemented inside `sample-app`; not extracted into feature modules. |
+| Fake repository | Done | `InMemoryTemplateRepository` exists in the template app. |
+| Settings/privacy screen | Done | Implemented in `sample-app`. |
+| Onboarding flow | Done | Implemented in `sample-app`. |
+| App-specific navigation module | Partial | App-local `TemplateScreen` routes exist, but not as a separate navigation module. |
 | Quality gates | Done | `docs/quality-gates.md` exists and commands are documented. |
 | Unit tests | Partial | Foundation/result, entitlement, and sample app config tests exist; template repository/use-case tests are missing because those layers do not exist yet. |
 | Architecture docs | Done | Architecture, roadmap, security, quality, billing, and product-ID docs exist. |
 | AI agent instructions | Done | `AGENTS.md` exists with platform rules. |
-| App generator skeleton | Partial | Publishing/generation exists in app-incubator, but this repo does not yet contain `tools/app-generator/`. |
+| App generator skeleton | Partial | `tools/app-generator/` exists and creates placeholder app folders; it does not yet copy/rename template modules. |
 | Bootstrap report | Missing | `docs/BOOTSTRAP_REPORT.md` is not present. |
 | Final delivery report | Missing | `docs/FINAL_BOOTSTRAP_DELIVERY_REPORT.md` is not present. |
 | ADR set from bootstrap prompt | Partial | Billing ADR exists; repository/modularization/design-system/template-app/AI workflow ADRs are missing. |
@@ -56,32 +54,28 @@ What is not yet true:
 
 ## Template App Quality Assessment
 
-The current `sample-app` proves the build, Compose setup, Material 3 theme, and design-system dependency path. It does not yet prove the app architecture expected for generated production apps.
+The current `sample-app` now proves the build, Compose setup, Material 3 theme, design-system dependency path, fake repository, onboarding, settings/privacy, and simple use-case flow. It still needs modular extraction before it fully represents the target generated app shape.
 
-Missing golden-path qualities:
+Remaining golden-path gaps:
 
-- Presentation state model for loading/error/empty/content.
-- ViewModel or state holder boundary.
-- Domain model and use cases.
-- Data repository abstraction with fake/local implementation.
-- Onboarding state persistence.
-- Settings/privacy screen with version/build information and reset action.
-- App-local navigation routes outside foundation modules.
-- Analytics abstraction usage from feature/presentation code.
-- Tests around repository and use-case behavior.
+- Separate app modules under `apps/template-app/**`.
+- Feature module boundaries for onboarding, home, and settings.
+- Rich loading/error states driven by repository failures.
+- Dedicated ViewModel once lifecycle-viewmodel-compose is added.
+- Version/build information from generated build config.
+- More complete app-generator copy/rename behavior.
+- UI tests or screenshot tests for the template screens.
 
 ## Recommended Next Milestone
 
 Milestone 5 should be **Template App Golden Path**.
 
-Scope:
+Remaining scope:
 
 - Add `apps/template-app/**` or intentionally rename/migrate `sample-app` into that structure.
-- Implement Home, Onboarding, and Settings/Privacy.
-- Add app domain, data, fake repository, and navigation modules.
-- Expand design-system components needed by those screens.
-- Add missing foundation abstractions only when required by the template app (`analytics`, `datastore/preferences`, `navigation`, and `common/model` first).
-- Add `tools/app-generator/` skeleton that can create a new app folder and document manual follow-up steps.
+- Extract app domain, data, feature, navigation, and config modules.
+- Add missing foundation abstractions only when required by the modular template app (`security`, `network`, `navigation`, and `common/model` first).
+- Expand `tools/app-generator/` so it can copy/rename template modules safely.
 - Add bootstrap and final delivery reports after the implementation is verified.
 
 Do not start real billing, real auth, real analytics providers, or real network integrations in this milestone.

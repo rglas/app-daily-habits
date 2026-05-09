@@ -108,5 +108,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 2: complete. Generated apps can be built, emulator-smoked, published to GitHub, and registered in the fleet registry.
 - Milestone 3: complete. Published app repos carry `.appfactory` metadata and managed-file manifests; template sync pushes managed-file branches and creates sync PRs.
 - Milestone 4: in progress. Fleet sync orchestration can trigger template sync PR creation across published apps with resumable run tracking.
-- Milestone 5: proposed. Build the full template-app golden path described in [Bootstrap Gap Analysis](docs/bootstrap-gap-analysis.md): Home, Onboarding, Settings/Privacy, fake repository, app domain/use cases, navigation, and app-generator skeleton.
-- Next milestone: template app golden path, then fleet verification and release hardening for generated app repos.
+- Milestone 5: in progress. `sample-app` now includes the template-app golden-path slice: Home, Onboarding, Settings/Privacy, fake repository, app state holder/use cases, analytics/preferences abstractions, design-system state components, and app-generator skeleton.
+- Next milestone: extract `sample-app` into the target `apps/template-app/**` module layout, then continue fleet verification and release hardening.
