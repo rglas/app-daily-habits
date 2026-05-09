@@ -89,6 +89,7 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 - [Security Baseline](docs/security-baseline.md)
 - [Quality Gates](docs/quality-gates.md)
 - [Roadmap](docs/roadmap.md)
+- [Bootstrap Gap Analysis](docs/bootstrap-gap-analysis.md)
 - [ADR: Free-to-install apps with in-app Premium entitlements](docs/adr/ADR-001-free-app-with-premium-entitlements.md)
 
 ## Deferred Implementation
@@ -107,4 +108,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 2: complete. Generated apps can be built, emulator-smoked, published to GitHub, and registered in the fleet registry.
 - Milestone 3: complete. Published app repos carry `.appfactory` metadata and managed-file manifests; template sync pushes managed-file branches and creates sync PRs.
 - Milestone 4: in progress. Fleet sync orchestration can trigger template sync PR creation across published apps with resumable run tracking.
-- Next milestone: fleet verification and release hardening for generated app repos.
+- Milestone 5: proposed. Build the full template-app golden path described in [Bootstrap Gap Analysis](docs/bootstrap-gap-analysis.md): Home, Onboarding, Settings/Privacy, fake repository, app domain/use cases, navigation, and app-generator skeleton.
+- Next milestone: template app golden path, then fleet verification and release hardening for generated app repos.
