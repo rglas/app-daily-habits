@@ -140,6 +140,7 @@ Expected:
 - sync branch created
 - managed files updated
 - repo remains publishable
+- sync PR creation succeeds when the GitHub fine-grained PAT includes `Pull requests: Read and write`
 
 ### Task 3: Document the update path and recovery rules
 
