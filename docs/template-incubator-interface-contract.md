@@ -74,6 +74,15 @@ Rollback is PR-first:
 
 No destructive history rewrite is required.
 
+## Contract C7: Cross-Repo Compatibility Matrix
+
+Cross-repo compatibility must include an executable dry-run sync test over a disposable generated-app-shaped repository.
+
+Contract evidence:
+
+- `tools/app-generator/tests/test_generate_app.py` (`test_cross_repo_sync_dry_run_contract_matrix`)
+- `app-incubator/backend/tests/test_cross_repo_matrix.py`
+
 ## Verification Entry Points
 
 - Template:

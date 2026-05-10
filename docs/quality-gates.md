@@ -46,6 +46,15 @@ Expected policy:
 - If API 36 is missing, install `platforms;android-36` and `build-tools;36.0.0`.
 - For template-sync work, verify that managed-file manifests exclude `apps/<slug>/**` and build outputs.
 
+Cross-repo compatibility matrix gate:
+
+```bash
+python3 -m unittest tools/app-generator/tests/test_generate_app.py
+```
+
+- The generator test suite includes a cross-repo dry-run contract test that executes the incubator `sync_repo.py` script against a disposable app repo fixture.
+- By default it resolves the incubator companion repo at `../appfactory`; use `APPFACTORY_INCUBATOR_REPO=<path>` to override.
+
 ## Before Release
 
 - Release build succeeds.

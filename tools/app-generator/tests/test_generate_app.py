@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -223,6 +224,92 @@ class GeneratorTests(unittest.TestCase):
             self.assertNotIn('include(":apps:legacy:app")', text)
             for include_line in include_lines:
                 self.assertIn(include_line, text)
+
+    def test_cross_repo_sync_dry_run_contract_matrix(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        incubator_repo = self._resolve_incubator_repo(repo_root)
+        sync_script = incubator_repo / "app-incubator" / "runner" / "sync_repo.py"
+        if not sync_script.exists():
+            self.skipTest(f"incubator sync script not found: {sync_script}")
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_root = Path(tmp_dir)
+            template_repo = tmp_root / "template-repo"
+            app_repo = tmp_root / "app-repo"
+
+            self._init_git_repo(template_repo)
+            (template_repo / "README.md").write_text("# Template v2\n", encoding="utf-8")
+            (template_repo / "docs").mkdir(parents=True, exist_ok=True)
+            (template_repo / "docs" / "architecture.md").write_text("architecture-v2\n", encoding="utf-8")
+            self._git_commit_all(template_repo, "seed template")
+
+            self._init_git_repo(app_repo)
+            (app_repo / "README.md").write_text("# Template v1\n", encoding="utf-8")
+            (app_repo / "docs").mkdir(parents=True, exist_ok=True)
+            (app_repo / "docs" / "architecture.md").write_text("architecture-v1\n", encoding="utf-8")
+            feature_file = app_repo / "apps" / "demo-app" / "feature" / "Keep.kt"
+            feature_file.parent.mkdir(parents=True, exist_ok=True)
+            feature_file.write_text("package demo\n", encoding="utf-8")
+
+            appfactory_dir = app_repo / ".appfactory"
+            appfactory_dir.mkdir(parents=True, exist_ok=True)
+            (appfactory_dir / "managed-files.txt").write_text(
+                "README.md\ndocs/architecture.md\n",
+                encoding="utf-8",
+            )
+            metadata = {
+                "app_slug": "demo-app",
+                "package_name": "com.roxxor.apps.demo",
+                "template_source": str(template_repo),
+                "managed_files_manifest": ".appfactory/managed-files.txt",
+            }
+            (appfactory_dir / "appfactory.json").write_text(
+                json.dumps(metadata, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            self._git_commit_all(app_repo, "seed app repo")
+
+            result = subprocess.run(
+                [
+                    "python3",
+                    str(sync_script),
+                    str(app_repo),
+                    "demo-app",
+                    "--dry-run",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(0, result.returncode, msg=result.stderr or result.stdout)
+
+            payload = json.loads(result.stdout)
+            self.assertTrue(payload.get("ok"), payload)
+            self.assertTrue(payload.get("dry_run"), payload)
+            self.assertTrue(payload.get("changed"), payload)
+
+            changed_files = payload.get("changed_files", [])
+            self.assertIn("README.md", changed_files)
+            self.assertIn("docs/architecture.md", changed_files)
+            self.assertNotIn("apps/demo-app/feature/Keep.kt", changed_files)
+            self.assertEqual(str(template_repo), payload.get("template_source"))
+
+    def _resolve_incubator_repo(self, repo_root: Path) -> Path:
+        explicit = os.getenv("APPFACTORY_INCUBATOR_REPO", "").strip()
+        if explicit:
+            return Path(explicit)
+        sibling = repo_root.parent / "appfactory"
+        return sibling
+
+    def _init_git_repo(self, repo_dir: Path) -> None:
+        repo_dir.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "init", "-b", "main"], cwd=repo_dir, check=True)
+        subprocess.run(["git", "config", "user.email", "tests@appfactory.local"], cwd=repo_dir, check=True)
+        subprocess.run(["git", "config", "user.name", "App Factory Tests"], cwd=repo_dir, check=True)
+
+    def _git_commit_all(self, repo_dir: Path, message: str) -> None:
+        subprocess.run(["git", "add", "-A"], cwd=repo_dir, check=True)
+        subprocess.run(["git", "commit", "-m", message], cwd=repo_dir, check=True)
 
 
 if __name__ == "__main__":

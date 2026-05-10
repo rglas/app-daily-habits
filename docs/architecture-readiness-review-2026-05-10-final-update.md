@@ -17,17 +17,15 @@ Scope: post-milestone update after milestones 1-10 execution in template + incub
 
 ## Remaining Gaps For 100+ App Scale
 
-1. No fully automated cross-repo compatibility matrix:
-   - missing disposable generated-repo E2E contract runs per template change.
-2. No signed artifact promotion/release pipeline:
+1. No signed artifact promotion/release pipeline:
    - local Maven path is in place, but artifact promotion and provenance are not yet automated.
-3. No SBOM/CVE automation:
+2. No SBOM/CVE automation:
    - dependency baseline scan exists, but no vulnerability feed or policy gate yet.
-4. No mandatory emulator smoke in default CI:
+3. No mandatory emulator smoke in default CI:
    - optional by design; infra-backed required gate still pending.
-5. No automated rollback simulation harness:
+4. No automated rollback simulation harness:
    - rollback path is documented and PR-first, not yet continuously tested.
-6. No fleet SLO dashboard / alerting contract:
+5. No fleet SLO dashboard / alerting contract:
    - fleet sync persistence exists, but operational SLO signaling is not formalized.
 
 ## Readiness Judgment

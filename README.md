@@ -131,8 +131,18 @@ The real billing provider implementation is out of scope for the current milesto
 - Milestone 10: complete (checkpoint). Added `foundation:core-datastore` and `foundation:core-navigation` modules with tests.
 - Milestone 11: complete (checkpoint). Added explicit version-floor policy with typed release/sync guardrail enforcement.
 - Milestone 12: complete (checkpoint). Added machine-readable release/sync guardrail report output for CI/audit.
+- Milestone 13: complete (checkpoint). Added generated-app fixture verification by executing the generator against a disposable workspace.
+- Milestone 14: complete (checkpoint). Generator hardening now validates settings patch mode and appfactory seed metadata paths.
+- Milestone 15: complete (checkpoint). Local platform artifact publishing path is reproducible via `build/local-maven-repo`.
+- Milestone 16: complete (checkpoint). Premium entitlement domain proof includes locked/unlocked/pending/failed/restored tests.
+- Milestone 18: complete (checkpoint). Added optional template UI smoke foundation and runner script.
+- Milestone 19: complete (checkpoint). Screenshot baseline validation is enforced in verification.
+- Milestone 20: complete (checkpoint). Release verification includes assembleRelease in the baseline gate.
+- Milestone 21: complete (checkpoint). Static dependency baseline and secret baseline scans are integrated.
+- Milestone 22: complete (checkpoint). Template-incubator operational contract and rollback semantics are consolidated.
+- Milestone 23: complete (checkpoint). Cross-repo compatibility matrix now includes automated incubator sync dry-run contract coverage.
 - Senior Architect readiness review: complete (checkpoint). The repo is confirmed as a strong platform seed, not yet the full 100+ app operating architecture.
-- Next milestone: generated-app fixture verification, with parallel consolidation of the App Incubator runtime source.
+- Next milestone: artifact promotion and provenance hardening.
 
 ## Local Platform Artifacts
 
