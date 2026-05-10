@@ -28,6 +28,8 @@ include(":foundation:testing")
 include(":foundation:security-api")
 include(":foundation:network-api")
 include(":foundation:common-model")
+include(":foundation:core-datastore")
+include(":foundation:core-navigation")
 
 include(":design-system:components")
 include(":design-system:theme")

@@ -121,4 +121,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 7: complete (checkpoint). Bootstrap delivery artifacts and missing architecture ADRs are now present.
 - Milestone 8: complete (checkpoint). Added foundation `security-api`, `network-api`, and `common-model` modules with tests.
 - Milestone 9: complete (checkpoint). Added template screenshot-test coverage and Gradle-enforced release/sync guardrail checks.
-- Next milestone: foundation depth follow-up (datastore + app-agnostic navigation foundations).
+- Milestone 10: complete (checkpoint). Added `foundation:core-datastore` and `foundation:core-navigation` modules with tests.
+- Next milestone: release hardening follow-up (compatibility/version floor guardrails + reporting quality).

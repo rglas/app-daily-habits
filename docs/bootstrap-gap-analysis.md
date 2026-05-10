@@ -31,7 +31,7 @@ What is not yet true:
 | Kotlin | Done | Kotlin is the default implementation language. |
 | Jetpack Compose | Done | Used in `sample-app` and design-system modules. |
 | Material 3 | Done | Design system wraps Material 3. |
-| Shared foundation modules | Partial | `analytics-api`, `config`, `logging-api`, `preferences-api`, `result`, `testing`, `security-api`, `network-api`, and `common-model` exist. Datastore and app-agnostic navigation foundation modules remain. |
+| Shared foundation modules | Partial | `analytics-api`, `config`, `logging-api`, `preferences-api`, `result`, `testing`, `security-api`, `network-api`, `common-model`, `core-datastore`, and `core-navigation` exist. Remaining demand-driven modules (for example consent/storage specializations) are still deferred. |
 | Shared design system | Partial | Tokens, theme, scaffold, button, card, state views, and settings row exist. Template screenshot baseline is now wired via Compose Preview screenshot tests; dark mode tokens and richer typography/spacing/shapes remain. |
 | Template app | Done | Modular template app exists under `apps/template-app/**` with app/domain/data/feature/navigation/config modules. |
 | Sample feature | Done | Onboarding, Home, and Settings/Privacy are extracted into feature modules under `apps/template-app/feature/**`. |

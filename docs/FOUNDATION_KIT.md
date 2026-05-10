@@ -13,8 +13,8 @@ This document maps the intended bootstrap modules to current implementation stat
 | `foundation:common-model` | Shared generic models | `AppId`, `UserId` | app-specific models | Kotlin stdlib | value-wrapper tests |
 | `foundation:security-api` | Secure storage abstraction | `SecureValueStore`, in-memory impl | provider-specific auth | Kotlin stdlib | store contract tests |
 | `foundation:network-api` | Connectivity abstraction | `NetworkMonitor`, mutable test impl | concrete networking clients | Coroutines/Flow | state-flow tests |
-| `foundation:core-datastore` | DataStore abstractions | planned | app business logic | n/a | n/a (planned) |
-| `foundation:core-navigation` | App-agnostic nav primitives | planned | app-specific routes | n/a | n/a (planned) |
+| `foundation:core-datastore` | DataStore abstractions | `KeyValueDataStore`, in-memory impl | app business logic | Coroutines/Flow | Unit tests for in-memory store behavior |
+| `foundation:core-navigation` | App-agnostic nav primitives | `NavigationEntry`, `NavigationStack`, mutable impl | app-specific route enums/screens | Coroutines/StateFlow | Unit tests for stack transitions |
 | `foundation:core-billing` | Billing abstractions | moved under `platform:*` | UI/provider coupling | n/a | covered in platform modules |
 
 ## Notes
