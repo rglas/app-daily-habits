@@ -143,8 +143,9 @@ The real billing provider implementation is out of scope for the current milesto
 - Milestone 23: complete (checkpoint). Cross-repo compatibility matrix now includes automated incubator sync dry-run contract coverage.
 - Milestone 24: complete (checkpoint). Local Maven artifact promotion now emits provenance manifests with per-file SHA256 values.
 - Milestone 25: complete (checkpoint). SBOM generation now emits a machine-readable security report and policy-backed dependency gate.
+- Milestone 26: complete (checkpoint). Mandatory emulator gate now fails closed on infra-backed runner profiles.
 - Senior Architect readiness review: complete (checkpoint). The repo is confirmed as a strong platform seed, not yet the full 100+ app operating architecture.
-- Next milestone: mandatory emulator gate.
+- Next milestone: automated rollback simulation.
 
 ## Local Platform Artifacts
 

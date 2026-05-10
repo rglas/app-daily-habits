@@ -17,14 +17,12 @@ Scope: post-milestone update after milestones 1-10 execution in template + incub
 
 ## Remaining Gaps For 100+ App Scale
 
-1. No mandatory emulator smoke in default CI:
-   - optional by design; infra-backed required gate still pending.
-2. No automated rollback simulation harness:
+1. No automated rollback simulation harness:
    - rollback path is documented and PR-first, not yet continuously tested.
-3. No fleet SLO dashboard / alerting contract:
+2. No fleet SLO dashboard / alerting contract:
    - fleet sync persistence exists, but operational SLO signaling is not formalized.
 
 ## Readiness Judgment
 
 The platform is now a credible, reproducible baseline for managed fleet growth and controlled template evolution.  
-For 100+ production apps, the next phase should focus on mandatory emulator enforcement, rollback simulation, and operational SLO instrumentation.
+For 100+ production apps, the next phase should focus on rollback simulation and operational SLO instrumentation.

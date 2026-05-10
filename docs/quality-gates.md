@@ -78,7 +78,7 @@ python3 -m unittest tools/security/tests/test_generate_sbom.py
 - Release build succeeds.
 - Debug-only build success is insufficient for release readiness.
 - Smoke tests pass on supported API levels.
-- Template UI smoke (`connectedDebugAndroidTest`) should run when emulator/device infrastructure is available; otherwise keep it as a documented optional gate.
+- Template UI smoke (`connectedDebugAndroidTest`) should run when emulator/device infrastructure is available; otherwise keep it as a documented optional gate. When runner infrastructure is provisioned, `APPFACTORY_REQUIRE_EMULATOR_SMOKE=1` makes it a fail-closed gate instead of a skip.
 - Screenshot baselines validate successfully through `:apps:template-app:app:validateDebugScreenshotTest`.
 - Privacy policy, terms, support, and data deletion access are reachable where required.
 - Crash reporting and analytics behavior match consent policy.

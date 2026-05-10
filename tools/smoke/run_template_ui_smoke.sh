@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-strict_mode="${APPFACTORY_UI_SMOKE_STRICT:-0}"
+strict_mode="${APPFACTORY_REQUIRE_EMULATOR_SMOKE:-${APPFACTORY_UI_SMOKE_STRICT:-0}}"
 
 log() {
   printf '%s\n' "$*"
