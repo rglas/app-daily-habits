@@ -110,6 +110,12 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
             "managed_manifest_quality_gate",
         )
         requireContains(
+            qualityGatesFile.asFile.get(),
+            "Debug-only build success is insufficient for release readiness.",
+            passedChecks,
+            "release_readiness_quality_gate",
+        )
+        requireContains(
             ciCdFile.asFile.get(),
             "Preserve app-specific code boundaries during sync (`apps/<slug>/**` excluded from managed updates).",
             passedChecks,
@@ -329,6 +335,7 @@ tasks.register("appFactoryVerify") {
     dependsOn(
         "projects",
         ":apps:template-app:app:assembleDebug",
+        ":apps:template-app:app:assembleRelease",
         ":apps:template-app:app:validateDebugScreenshotTest",
         "verifyReleaseSyncGuardrails",
     )

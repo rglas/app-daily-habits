@@ -47,6 +47,7 @@ Expected policy:
 ## Before Release
 
 - Release build succeeds.
+- Debug-only build success is insufficient for release readiness.
 - Smoke tests pass on supported API levels.
 - Template UI smoke (`connectedDebugAndroidTest`) should run when emulator/device infrastructure is available; otherwise keep it as a documented optional gate.
 - Screenshot baselines validate successfully through `:apps:template-app:app:validateDebugScreenshotTest`.
