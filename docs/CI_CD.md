@@ -14,13 +14,15 @@
    - `python3 -m unittest tools/app-generator/tests/test_generate_app.py`
 3. Upload `build/reports/guardrails/release-sync-guardrails.json` for release/sync audit visibility.
 4. Optional static checks when configured (`lint`, `detekt`, `ktlintCheck`).
+5. Optional emulator/UI smoke gate via `bash tools/smoke/run_template_ui_smoke.sh` when a running device/emulator is available.
 
 ## Repository CI Workflow
 
 The repo-local GitHub Actions workflow lives at `.github/workflows/ci.yml`.
 
 It configures JDK 21, installs Android SDK 36 packages, runs `./gradlew appFactoryVerify`,
-runs app-generator tests, and uploads the guardrail report artifact.
+runs app-generator tests, optionally runs template UI smoke when `APPFACTORY_RUN_UI_SMOKE=true`,
+and uploads the guardrail report artifact.
 
 ## Publish and Fleet Lifecycle
 

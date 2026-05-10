@@ -48,6 +48,7 @@ Expected policy:
 
 - Release build succeeds.
 - Smoke tests pass on supported API levels.
+- Template UI smoke (`connectedDebugAndroidTest`) should run when emulator/device infrastructure is available; otherwise keep it as a documented optional gate.
 - Privacy policy, terms, support, and data deletion access are reachable where required.
 - Crash reporting and analytics behavior match consent policy.
 - Release signing and Play Store metadata are verified.
