@@ -63,10 +63,10 @@ Remaining golden-path gaps:
 
 ## Recommended Next Milestone
 
-Milestone 12 should focus on **Release and Sync Reporting Hardening**.
+Milestone 13 should focus on **Fleet Reporting and Operational Parity**.
 
 Remaining scope:
 
-- Continue fleet release/sync hardening and reporting quality with machine-readable outputs.
+- Continue fleet release/sync hardening in the live app-incubator backend/UI with parity to repo-local guardrails.
 
 Do not start real billing, real auth, real analytics providers, or real network integrations in this milestone.

@@ -124,4 +124,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 9: complete (checkpoint). Added template screenshot-test coverage and Gradle-enforced release/sync guardrail checks.
 - Milestone 10: complete (checkpoint). Added `foundation:core-datastore` and `foundation:core-navigation` modules with tests.
 - Milestone 11: complete (checkpoint). Added explicit version-floor policy with typed release/sync guardrail enforcement.
-- Next milestone: release/sync reporting quality hardening.
+- Milestone 12: complete (checkpoint). Added machine-readable release/sync guardrail report output for CI/audit.
+- Next milestone: fleet-level sync/reporting parity in app-incubator service and UI.

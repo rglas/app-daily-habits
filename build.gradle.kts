@@ -1,6 +1,7 @@
 import java.util.Properties
 import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
@@ -42,8 +43,13 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val versionPolicyFile: RegularFileProperty
 
+    @get:OutputFile
+    abstract val reportFile: RegularFileProperty
+
     @TaskAction
     fun verify() {
+        val passedChecks = mutableListOf<String>()
+
         val policy = Properties().apply {
             versionPolicyFile.asFile.get().inputStream().use(::load)
         }
@@ -51,22 +57,32 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
         requireContains(
             qualityGatesFile.asFile.get(),
             "Template sync and generated-repo publishing changes must preserve app-specific code under `apps/<slug>/**`.",
+            passedChecks,
+            "sync_boundary_quality_gate",
         )
         requireContains(
             qualityGatesFile.asFile.get(),
             "Published app repos should carry `.appfactory/appfactory.json` and `.appfactory/managed-files.txt`",
+            passedChecks,
+            "managed_manifest_quality_gate",
         )
         requireContains(
             ciCdFile.asFile.get(),
             "Preserve app-specific code boundaries during sync (`apps/<slug>/**` excluded from managed updates).",
+            passedChecks,
+            "sync_boundary_ci_cd",
         )
         requireContains(
             appGeneratorFile.asFile.get(),
             "Verify managed-file manifest before publishing.",
+            passedChecks,
+            "managed_manifest_generator_todo",
         )
         requireContains(
             appGeneratorFile.asFile.get(),
             "validateDebugScreenshotTest",
+            passedChecks,
+            "screenshot_validation_generator_todo",
         )
 
         val versionsToml = libsVersionsFile.asFile.get().readText()
@@ -75,12 +91,18 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
 
         val minAgp = policy.getRequired("agp.min")
         val minKotlin = policy.getRequired("kotlin.min")
-        check(atLeastVersion(agpVersion, minAgp)) {
-            "Guardrail failed: AGP version $agpVersion is below required floor $minAgp."
-        }
-        check(atLeastVersion(kotlinVersion, minKotlin)) {
-            "Guardrail failed: Kotlin version $kotlinVersion is below required floor $minKotlin."
-        }
+        requireCondition(
+            atLeastVersion(agpVersion, minAgp),
+            "Guardrail failed: AGP version $agpVersion is below required floor $minAgp.",
+            passedChecks,
+            "agp_min_floor",
+        )
+        requireCondition(
+            atLeastVersion(kotlinVersion, minKotlin),
+            "Guardrail failed: Kotlin version $kotlinVersion is below required floor $minKotlin.",
+            passedChecks,
+            "kotlin_min_floor",
+        )
 
         val appConvention = androidApplicationConventionFile.asFile.get().readText()
         val libConvention = androidLibraryConventionFile.asFile.get().readText()
@@ -94,25 +116,72 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
         val expectedTargetSdk = policy.getRequired("targetSdk.expected").toInt()
         val expectedMinSdk = policy.getRequired("minSdk.expected").toInt()
 
-        check(compileSdk == expectedCompileSdk) {
-            "Guardrail failed: compileSdk $compileSdk must equal $expectedCompileSdk."
-        }
-        check(targetSdk == expectedTargetSdk) {
-            "Guardrail failed: targetSdk $targetSdk must equal $expectedTargetSdk."
-        }
-        check(minSdkApp == expectedMinSdk) {
-            "Guardrail failed: app minSdk $minSdkApp must equal $expectedMinSdk."
-        }
-        check(minSdkLib == expectedMinSdk) {
-            "Guardrail failed: library minSdk $minSdkLib must equal $expectedMinSdk."
-        }
+        requireCondition(
+            compileSdk == expectedCompileSdk,
+            "Guardrail failed: compileSdk $compileSdk must equal $expectedCompileSdk.",
+            passedChecks,
+            "compile_sdk_expected",
+        )
+        requireCondition(
+            targetSdk == expectedTargetSdk,
+            "Guardrail failed: targetSdk $targetSdk must equal $expectedTargetSdk.",
+            passedChecks,
+            "target_sdk_expected",
+        )
+        requireCondition(
+            minSdkApp == expectedMinSdk,
+            "Guardrail failed: app minSdk $minSdkApp must equal $expectedMinSdk.",
+            passedChecks,
+            "app_min_sdk_expected",
+        )
+        requireCondition(
+            minSdkLib == expectedMinSdk,
+            "Guardrail failed: library minSdk $minSdkLib must equal $expectedMinSdk.",
+            passedChecks,
+            "library_min_sdk_expected",
+        )
+
+        writeReport(
+            passedChecks = passedChecks,
+            versions = mapOf(
+                "agp" to agpVersion,
+                "kotlin" to kotlinVersion,
+                "compileSdk" to compileSdk.toString(),
+                "targetSdk" to targetSdk.toString(),
+                "minSdkApp" to minSdkApp.toString(),
+                "minSdkLib" to minSdkLib.toString(),
+            ),
+            versionFloors = mapOf(
+                "agp.min" to minAgp,
+                "kotlin.min" to minKotlin,
+                "compileSdk.expected" to expectedCompileSdk.toString(),
+                "targetSdk.expected" to expectedTargetSdk.toString(),
+                "minSdk.expected" to expectedMinSdk.toString(),
+            ),
+        )
     }
 
-    private fun requireContains(file: java.io.File, snippet: String) {
+    private fun requireContains(
+        file: java.io.File,
+        snippet: String,
+        passedChecks: MutableList<String>,
+        checkId: String,
+    ) {
         val text = file.readText()
         check(text.contains(snippet)) {
             "Guardrail failed: expected `${file.path}` to contain `$snippet`."
         }
+        passedChecks += checkId
+    }
+
+    private fun requireCondition(
+        condition: Boolean,
+        failureMessage: String,
+        passedChecks: MutableList<String>,
+        checkId: String,
+    ) {
+        check(condition) { failureMessage }
+        passedChecks += checkId
     }
 
     private fun extractRegex(text: String, regex: Regex): String {
@@ -148,6 +217,49 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
             "Guardrail failed: missing required version policy key `$key`.",
         )
     }
+
+    private fun writeReport(
+        passedChecks: List<String>,
+        versions: Map<String, String>,
+        versionFloors: Map<String, String>,
+    ) {
+        val output = reportFile.asFile.get()
+        output.parentFile.mkdirs()
+
+        val checksJson = passedChecks.joinToString(",\n    ") { "\"${escapeJson(it)}\"" }
+        val versionsJson = versions.entries.joinToString(",\n    ") { entry ->
+            "\"${escapeJson(entry.key)}\": \"${escapeJson(entry.value)}\""
+        }
+        val floorsJson = versionFloors.entries.joinToString(",\n    ") { entry ->
+            "\"${escapeJson(entry.key)}\": \"${escapeJson(entry.value)}\""
+        }
+
+        output.writeText(
+            """
+            {
+              "status": "passed",
+              "check_count": ${passedChecks.size},
+              "checks": [
+                $checksJson
+              ],
+              "versions": {
+                $versionsJson
+              },
+              "policy": {
+                $floorsJson
+              }
+            }
+            """.trimIndent() + "\n",
+        )
+
+        logger.lifecycle("Release/sync guardrail report written to ${output.path}")
+    }
+
+    private fun escapeJson(value: String): String {
+        return value
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+    }
 }
 
 val verifyReleaseSyncGuardrails by tasks.registering(VerifyReleaseSyncGuardrailsTask::class) {
@@ -165,6 +277,7 @@ val verifyReleaseSyncGuardrails by tasks.registering(VerifyReleaseSyncGuardrails
         layout.projectDirectory.file("build-logic/src/main/kotlin/AndroidLibraryConventionPlugin.kt"),
     )
     versionPolicyFile.set(layout.projectDirectory.file("docs/platform-version-floor.properties"))
+    reportFile.set(layout.buildDirectory.file("reports/guardrails/release-sync-guardrails.json"))
 }
 
 subprojects {
