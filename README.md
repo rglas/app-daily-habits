@@ -92,6 +92,7 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 - [Product ID Conventions](docs/product-id-conventions.md)
 - [Security Baseline](docs/security-baseline.md)
 - [Quality Gates](docs/quality-gates.md)
+- [Screenshot Baseline Policy](docs/screenshot-baselines.md)
 - [Local Artifact Publishing](docs/artifact-publishing.md)
 - [Platform Version Floor Policy](docs/platform-version-floor.properties)
 - [CI/CD](docs/CI_CD.md)

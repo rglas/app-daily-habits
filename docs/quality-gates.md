@@ -49,6 +49,7 @@ Expected policy:
 - Release build succeeds.
 - Smoke tests pass on supported API levels.
 - Template UI smoke (`connectedDebugAndroidTest`) should run when emulator/device infrastructure is available; otherwise keep it as a documented optional gate.
+- Screenshot baselines validate successfully through `:apps:template-app:app:validateDebugScreenshotTest`.
 - Privacy policy, terms, support, and data deletion access are reachable where required.
 - Crash reporting and analytics behavior match consent policy.
 - Release signing and Play Store metadata are verified.
@@ -70,3 +71,9 @@ Before release:
 - Failed purchase state must be tested.
 - Premium revoked/refunded state must be tested when supported.
 - Paywall must not block legally required access to privacy policy, terms, support or data deletion.
+
+## Screenshot Baseline Governance
+
+- Baselines may be updated only for intentional UI/design-system/toolchain rendering changes.
+- Every baseline update must run `updateDebugScreenshotTest`, then `validateDebugScreenshotTest`, then full verification.
+- Baseline updates must include rationale in a milestone or review document.

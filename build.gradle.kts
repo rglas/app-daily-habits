@@ -329,6 +329,7 @@ tasks.register("appFactoryVerify") {
     dependsOn(
         "projects",
         ":apps:template-app:app:assembleDebug",
+        ":apps:template-app:app:validateDebugScreenshotTest",
         "verifyReleaseSyncGuardrails",
     )
 }

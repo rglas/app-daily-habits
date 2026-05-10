@@ -30,7 +30,8 @@ Current reusable components include shared scaffold/button/card/state patterns u
 ## Previews and Screenshot Tests
 
 - Local previews are possible in Compose modules.
-- Automated screenshot testing is not yet implemented and remains a follow-up milestone.
+- Automated screenshot validation is active for the template app through `validateDebugScreenshotTest`.
+- Baseline management policy is documented in [Screenshot Baseline Policy](screenshot-baselines.md).
 
 ## Multi-Branding Preparation
 

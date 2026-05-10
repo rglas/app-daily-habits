@@ -12,9 +12,12 @@
 2. Run platform checks:
    - `./gradlew appFactoryVerify`
    - `python3 -m unittest tools/app-generator/tests/test_generate_app.py`
+   - (`appFactoryVerify` includes `:apps:template-app:app:validateDebugScreenshotTest`)
 3. Upload `build/reports/guardrails/release-sync-guardrails.json` for release/sync audit visibility.
 4. Optional static checks when configured (`lint`, `detekt`, `ktlintCheck`).
 5. Optional emulator/UI smoke gate via `bash tools/smoke/run_template_ui_smoke.sh` when a running device/emulator is available.
+
+Screenshot baseline update policy is documented in [Screenshot Baseline Policy](screenshot-baselines.md).
 
 ## Repository CI Workflow
 
