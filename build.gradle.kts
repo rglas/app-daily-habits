@@ -68,6 +68,10 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val artifactPublishingFile: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val appGeneratorFile: RegularFileProperty
 
     @get:InputFile
@@ -120,6 +124,18 @@ abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
             "Preserve app-specific code boundaries during sync (`apps/<slug>/**` excluded from managed updates).",
             passedChecks,
             "sync_boundary_ci_cd",
+        )
+        requireContains(
+            artifactPublishingFile.asFile.get(),
+            "promotion-provenance.json",
+            passedChecks,
+            "artifact_promotion_provenance_doc",
+        )
+        requireContains(
+            artifactPublishingFile.asFile.get(),
+            "tools/artifacts/promote_local_maven.py",
+            passedChecks,
+            "artifact_promotion_script_doc",
         )
         requireContains(
             appGeneratorFile.asFile.get(),
@@ -317,6 +333,7 @@ val verifyReleaseSyncGuardrails by tasks.registering(VerifyReleaseSyncGuardrails
 
     qualityGatesFile.set(layout.projectDirectory.file("docs/quality-gates.md"))
     ciCdFile.set(layout.projectDirectory.file("docs/CI_CD.md"))
+    artifactPublishingFile.set(layout.projectDirectory.file("docs/artifact-publishing.md"))
     appGeneratorFile.set(layout.projectDirectory.file("tools/app-generator/generate-app.py"))
     libsVersionsFile.set(layout.projectDirectory.file("gradle/libs.versions.toml"))
     androidApplicationConventionFile.set(

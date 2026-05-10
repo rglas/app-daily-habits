@@ -55,6 +55,15 @@ python3 -m unittest tools/app-generator/tests/test_generate_app.py
 - The generator test suite includes a cross-repo dry-run contract test that executes the incubator `sync_repo.py` script against a disposable app repo fixture.
 - By default it resolves the incubator companion repo at `../appfactory`; use `APPFACTORY_INCUBATOR_REPO=<path>` to override.
 
+Artifact promotion / provenance gate:
+
+```bash
+python3 -m unittest tools/artifacts/tests/test_promote_local_maven.py
+```
+
+- The artifact provenance manifest must record the template commit, platform version, source repo, module coordinates, and per-file SHA256 values.
+- `build/reports/artifacts/promotion-provenance.json` is the expected local output path.
+
 ## Before Release
 
 - Release build succeeds.

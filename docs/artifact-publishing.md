@@ -46,6 +46,36 @@ Optional explicit version:
 ./gradlew publishPlatformArtifactsToLocalMaven -PappFactoryPlatformVersion=0.2.0-local.1
 ```
 
+## Promotion and Provenance
+
+After publishing to the local Maven repository, generate a provenance manifest that records:
+
+- `templateCommit`
+- `platformVersion`
+- `sourceRepo`
+- `publishedAt`
+- SHA256 for every published file
+- Maven module coordinates
+
+The JSON manifest uses camelCase field names to match the platform contract.
+
+Run from repository root:
+
+```bash
+python3 tools/artifacts/promote_local_maven.py \
+  --repo-root . \
+  --template-commit <template-commit> \
+  --source-repo https://github.com/rglas/android-appfactory-template
+```
+
+Default output:
+
+```text
+build/reports/artifacts/promotion-provenance.json
+```
+
+The manifest is intended to travel with promoted artifacts so downstream repos can verify what was published and from which template revision.
+
 ## Consuming in Generated App Repos
 
 In the generated app `settings.gradle.kts`:
@@ -73,3 +103,4 @@ dependencies {
 
 - This milestone intentionally does not require an external registry.
 - Publish/consume version must match across all shared modules used by the generated app.
+- Provenance generation is local and file-based for now; signed external promotion is a later milestone.

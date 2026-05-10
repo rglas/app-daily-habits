@@ -12,6 +12,7 @@
 2. Run platform checks:
    - `./gradlew appFactoryVerify`
    - `python3 -m unittest tools/app-generator/tests/test_generate_app.py`
+   - `python3 -m unittest tools/artifacts/tests/test_promote_local_maven.py`
    - `python3 -m unittest tools/security/tests/test_check_dependency_versions.py`
    - `python3 tools/security/check_dependency_versions.py`
    - `bash tools/security/check_no_secrets.sh`
@@ -27,7 +28,7 @@ Screenshot baseline update policy is documented in [Screenshot Baseline Policy](
 The repo-local GitHub Actions workflow lives at `.github/workflows/ci.yml`.
 
 It configures JDK 21, installs Android SDK 36 packages, runs `./gradlew appFactoryVerify`,
-runs app-generator tests (including cross-repo dry-run compatibility against the incubator companion repo when available), runs dependency/secret baseline scans, optionally runs template UI smoke when `APPFACTORY_RUN_UI_SMOKE=true`, and uploads the guardrail report artifact.
+runs app-generator tests (including cross-repo dry-run compatibility against the incubator companion repo when available), runs artifact provenance tests, runs dependency/secret baseline scans, optionally runs template UI smoke when `APPFACTORY_RUN_UI_SMOKE=true`, and uploads the guardrail report artifact.
 
 ## Publish and Fleet Lifecycle
 
