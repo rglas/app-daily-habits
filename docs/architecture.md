@@ -15,6 +15,19 @@ Platform repo + generated app repos + fleet registry
 - Published app repositories carry `.appfactory/appfactory.json` plus a managed-file manifest so future sync jobs can update only platform-owned files.
 - The fleet registry tracks each app repository, platform version, owner, signing mode, release channel, and important feature flags.
 
+## Platform Artifact Distribution
+
+Generated app repositories are expected to consume shared platform modules as versioned Maven artifacts instead of copying source.
+
+- Local publish path for this repository: `build/local-maven-repo`
+- Publish task: `./gradlew publishPlatformArtifactsToLocalMaven`
+- Coordinate model:
+  - `groupId = de.robertglas.appfactory.platform`
+  - `artifactId = <module-path with ':' replaced by '-'>`
+  - `version = appFactoryPlatformVersion` (default `0.1.0-local-SNAPSHOT`)
+
+See [Local Artifact Publishing](artifact-publishing.md) for commands and consumer setup.
+
 ## Module Strategy
 
 Use a hybrid modular architecture:

@@ -7,11 +7,54 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.testing.Test
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.kotlin.compose) apply false
+}
+
+val appFactoryPlatformVersion = providers
+    .gradleProperty("appFactoryPlatformVersion")
+    .orElse("0.1.0-local-SNAPSHOT")
+val appFactoryPlatformGroup = "de.robertglas.appfactory.platform"
+
+fun isPublishablePlatformModule(path: String): Boolean {
+    return path.startsWith(":foundation:") || path.startsWith(":design-system:") || path.startsWith(":platform:")
+}
+
+fun artifactIdForPath(path: String): String = path.removePrefix(":").replace(":", "-")
+
+subprojects {
+    if (!isPublishablePlatformModule(path)) return@subprojects
+
+    plugins.withId("com.android.library") {
+        pluginManager.apply("maven-publish")
+
+        extensions.configure<PublishingExtension> {
+            repositories {
+                maven {
+                    name = "appFactoryLocal"
+                    url = uri(rootProject.layout.buildDirectory.dir("local-maven-repo"))
+                }
+            }
+        }
+
+        afterEvaluate {
+            extensions.configure<PublishingExtension> {
+                publications {
+                    register("release", MavenPublication::class.java) {
+                        groupId = appFactoryPlatformGroup
+                        artifactId = artifactIdForPath(path)
+                        version = appFactoryPlatformVersion.get()
+                        from(components["release"])
+                    }
+                }
+            }
+        }
+    }
 }
 
 abstract class VerifyReleaseSyncGuardrailsTask : DefaultTask() {
@@ -288,6 +331,16 @@ tasks.register("appFactoryVerify") {
         ":apps:template-app:app:assembleDebug",
         "verifyReleaseSyncGuardrails",
     )
+}
+
+tasks.register("publishPlatformArtifactsToLocalMaven") {
+    group = "publishing"
+    description = "Publishes foundation/design-system/platform release artifacts into build/local-maven-repo."
+    subprojects
+        .filter { isPublishablePlatformModule(it.path) }
+        .forEach { module ->
+            dependsOn("${module.path}:publishReleasePublicationToAppFactoryLocalRepository")
+        }
 }
 
 subprojects {

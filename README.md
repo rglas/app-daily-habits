@@ -90,6 +90,7 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 - [Product ID Conventions](docs/product-id-conventions.md)
 - [Security Baseline](docs/security-baseline.md)
 - [Quality Gates](docs/quality-gates.md)
+- [Local Artifact Publishing](docs/artifact-publishing.md)
 - [Platform Version Floor Policy](docs/platform-version-floor.properties)
 - [CI/CD](docs/CI_CD.md)
 - [Senior Architect Readiness Review](docs/architecture-readiness-review-2026-05-10.md)
@@ -124,3 +125,13 @@ The real billing provider implementation is out of scope for the current milesto
 - Milestone 12: complete (checkpoint). Added machine-readable release/sync guardrail report output for CI/audit.
 - Senior Architect readiness review: complete (checkpoint). The repo is confirmed as a strong platform seed, not yet the full 100+ app operating architecture.
 - Next milestone: generated-app fixture verification, with parallel consolidation of the App Incubator runtime source.
+
+## Local Platform Artifacts
+
+Publish versioned local Maven artifacts for `foundation`, `design-system`, and `platform` modules:
+
+```bash
+./gradlew publishPlatformArtifactsToLocalMaven
+```
+
+See [Local Artifact Publishing](docs/artifact-publishing.md) for coordinates and consumer setup in generated app repositories.

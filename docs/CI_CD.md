@@ -24,6 +24,7 @@ runs app-generator tests, and uploads the guardrail report artifact.
 
 ## Publish and Fleet Lifecycle
 
+- Local platform artifact publishing is available via `./gradlew publishPlatformArtifactsToLocalMaven` (output: `build/local-maven-repo`) for generated-app integration tests without external registries.
 - Generated app repos are published from the live app-incubator service.
 - Sync updates are PR-based and scoped by `.appfactory/managed-files.txt`.
 - Fleet orchestration tracks per-app sync outcomes and supports resume.
