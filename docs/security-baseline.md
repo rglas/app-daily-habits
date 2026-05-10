@@ -16,6 +16,10 @@ Security-sensitive platform behavior must be centralized and replaceable. App co
 
 - Secret baseline scan: `bash tools/security/check_no_secrets.sh`
 - Dependency version baseline scan: `python3 tools/security/check_dependency_versions.py`
+- SBOM generation and CVE policy gate: `python3 tools/security/generate_sbom.py`
+
+The dependency policy file lives at `docs/security-dependency-policy.json`.
+It is intentionally empty by default and can be tightened as blocked groups, modules, or versions are discovered.
 
 ## Billing Security Rules
 

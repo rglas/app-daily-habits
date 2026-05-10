@@ -39,6 +39,12 @@ jobs:
       - name: Run app generator tests
         run: python3 -m unittest tools/app-generator/tests/test_generate_app.py
 
+      - name: Run artifact provenance tests
+        run: python3 -m unittest tools/artifacts/tests/test_promote_local_maven.py
+
+      - name: Generate SBOM and enforce dependency policy
+        run: python3 tools/security/generate_sbom.py
+
       - name: Run dependency version baseline scan
         run: python3 tools/security/check_dependency_versions.py
 
@@ -55,4 +61,12 @@ jobs:
         with:
           name: release-sync-guardrails
           path: build/reports/guardrails/release-sync-guardrails.json
+          if-no-files-found: warn
+
+      - name: Upload SBOM report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-sbom
+          path: build/reports/security/sbom.json
           if-no-files-found: warn

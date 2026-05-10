@@ -64,6 +64,15 @@ python3 -m unittest tools/artifacts/tests/test_promote_local_maven.py
 - The artifact provenance manifest must record the template commit, platform version, source repo, module coordinates, and per-file SHA256 values.
 - `build/reports/artifacts/promotion-provenance.json` is the expected local output path.
 
+SBOM / CVE gate:
+
+```bash
+python3 -m unittest tools/security/tests/test_generate_sbom.py
+```
+
+- The SBOM generator must write `build/reports/security/sbom.json`.
+- Policy violations are sourced from `docs/security-dependency-policy.json` and should fail closed when present.
+
 ## Before Release
 
 - Release build succeeds.
