@@ -20,7 +20,7 @@ What is not yet true:
 
 - Several foundation modules from the bootstrap prompt are still only planned, not implemented.
 - The repository is not yet the full 100+ app operating architecture. Generated-app verification, artifact publishing, emulator/UI gates, performance gates, security/dependency scans, and reproducible fleet infrastructure remain open.
-- The latest App Incubator runtime under `/srv/appfactory/app-incubator` is ahead of the sibling `../appfactory-setup` source snapshot and is not versioned in this repository.
+- The latest App Incubator runtime under `/srv/appfactory/app-incubator` has now been bootstrapped into the companion repository `git@github.com:rglas/appfactory.git`; deploy/drift automation is still missing.
 
 ## Acceptance Matrix
 
@@ -77,6 +77,6 @@ Milestone 14 should focus on **Artifact Publishing** so generated app repositori
 
 Milestone 15 should focus on **Emulator/UI and Screenshot Baselines** so template app flows and visual regressions are checked by automation.
 
-Parallel infrastructure hardening should consolidate the current `/srv/appfactory/app-incubator` runtime implementation into versioned source. `../appfactory-setup` documents the NUC setup and contains an older App Incubator snapshot, but it is not a Git repository and does not currently provide reproducible source for all live publish/sync/fleet/emulator-smoke behavior.
+Parallel infrastructure hardening should make `git@github.com:rglas/appfactory.git` the deployable source of truth for the App Incubator. `../appfactory-setup` documents the NUC setup and contains an older App Incubator snapshot; it should be treated as historical setup context unless it is reconciled with the companion repo.
 
 Do not start real billing, real auth, real analytics providers, or real network integrations in this milestone.

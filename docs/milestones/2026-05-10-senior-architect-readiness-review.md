@@ -18,7 +18,7 @@ The review also includes the sibling setup/runtime context:
 
 ## Findings First
 
-The target architecture is not fully reached. The repository is a credible Android platform seed. The NUC setup/runtime adds real App Incubator, runner, publishing, managed-sync, fleet-sync, and emulator-smoke infrastructure, but that latest runtime state is not yet versioned and tested as part of the platform source.
+The target architecture is not fully reached. The repository is a credible Android platform seed. The NUC setup/runtime adds real App Incubator, runner, publishing, managed-sync, fleet-sync, and emulator-smoke infrastructure. The latest runtime state has now been bootstrapped into the companion repository `git@github.com:rglas/appfactory.git`, but deploy/drift automation still needs to make it the operational source of truth.
 
 For the 100+ app operating model, the remaining risk is reproducibility: generated-app verification, artifact publishing, fleet sync, emulator/UI gates, screenshot baselines, release checks, performance automation, and security/dependency scans must be source-controlled, testable, and deployable from a known revision.
 
@@ -31,7 +31,7 @@ Billing and entitlement direction is correct. The remaining gap is proof through
 - Uploaded the release/sync guardrail JSON report as a CI artifact.
 - Updated README, CI/CD, and quality-gate documentation to use the unified verification path.
 - Added `docs/architecture-readiness-review-2026-05-10.md` as the detailed Senior Architect assessment.
-- Reviewed `../appfactory-setup` and `/srv/appfactory/app-incubator`; documented the mismatch between setup source snapshot and live runtime implementation.
+- Reviewed `../appfactory-setup` and `/srv/appfactory/app-incubator`; documented the mismatch between setup source snapshot and live runtime implementation. Seeded the current Incubator source into `git@github.com:rglas/appfactory.git` in commit `a01b309`.
 
 ## Verification
 
@@ -47,4 +47,4 @@ git diff --check
 
 Milestone 13 implementation should continue with generated-app fixture verification: generate an app in an isolated test workspace and prove that the generated app shape can be built or structurally validated without mutating the checked-in `settings.gradle.kts`.
 
-The infrastructure follow-up should consolidate the current `/srv/appfactory/app-incubator` implementation back into versioned source, because `../appfactory-setup` is not a Git repository and does not contain all runtime files.
+The infrastructure follow-up should add deploy and drift checks around `git@github.com:rglas/appfactory.git`, because `../appfactory-setup` is not a Git repository and no longer contains all runtime files.

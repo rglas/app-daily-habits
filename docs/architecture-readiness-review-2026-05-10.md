@@ -24,8 +24,8 @@ Es fehlt noch ein versioniertes, reproduzierbares operatives Produktionssystem u
 
 2. Fleet-Automation existiert runtime-seitig, ist aber noch nicht sauber versioniert.
 - Ziel: Fleet Registry, automatisierte Update-PRs, Managed Sync, Reporting und Recovery Path.
-- Stand: `../appfactory-setup` dokumentiert die NUC-/App-Incubator-Basis. Die Live-Runtime unter `/srv/appfactory/app-incubator` enthaelt zusaetzlich Publish-, Managed-Sync-, Fleet-Sync- und Emulator-Smoke-Code (`publish_repo.py`, `sync_repo.py`, `run_emulator_smoke.sh`, Fleet-Sync-Endpunkte). Dieser aktuelle Runtime-Stand ist aber weder in diesem Template-Repo noch in `../appfactory-setup` als Git-Repository versioniert.
-- Risiko: Ein spaeterer Agent kann die operative Factory nicht verlaesslich aus Source neu aufbauen, reviewen, testen oder deployen. `../appfactory-setup` ist zudem gegenueber `/srv/appfactory/app-incubator` sichtbar veraltet.
+- Stand: `../appfactory-setup` dokumentiert die NUC-/App-Incubator-Basis. Die Live-Runtime unter `/srv/appfactory/app-incubator` enthaelt zusaetzlich Publish-, Managed-Sync-, Fleet-Sync- und Emulator-Smoke-Code (`publish_repo.py`, `sync_repo.py`, `run_emulator_smoke.sh`, Fleet-Sync-Endpunkte). Dieser Runtime-Stand wurde anschliessend als initialer Source-Seed nach `git@github.com:rglas/appfactory.git` ueberfuehrt. Offen bleibt, diesen Repo-Seed als deploybare Single Source of Truth zu betreiben und Drift zu `/srv/appfactory/app-incubator` aktiv zu verhindern.
+- Risiko: Bis Deploy-/Sync-Prozess und CI fuer `git@github.com:rglas/appfactory.git` konsequent genutzt werden, kann erneut Drift zwischen Runtime und Source entstehen. `../appfactory-setup` bleibt gegenueber `/srv/appfactory/app-incubator` sichtbar veraltet und sollte nur noch als historische Setup-Dokumentation gelten.
 
 3. Test-Automation ist besser als im Seed, aber noch nicht production-grade fuer 100+ Apps.
 - Vorhanden: Unit Tests in Foundation-/Template-Modulen, Python-Tests fuer den App Generator, Screenshot-Test-Source-Set, Gradle-Guardrail-Task, CI-Workflow. Setup-seitig wurde ein Headless-Emulator-Boot mit Screenshot verifiziert, und die Live-Runtime besitzt ein per Job aufrufbares Emulator-Smoke-Skript.
@@ -58,7 +58,7 @@ Es fehlt noch ein versioniertes, reproduzierbares operatives Produktionssystem u
 | Billing-/Premium-Regeln | Weitgehend erreicht | ADR, Docs, Plattform-Abstraktionen |
 | Versionierte interne Artefakte | Nicht erreicht | Kein Maven-Publishing-Pfad vorhanden |
 | App Generator als skalierbare Factory | Teilweise | Generator existiert, Repo-/CI-/Brand-Erzeugung fehlt |
-| Fleet Registry und Update-PR-Betrieb | Teilweise/runtime | `/srv/appfactory/app-incubator` hat Publish/Sync/Fleet-Code; nicht als versionierte Source in diesem Repo |
+| Fleet Registry und Update-PR-Betrieb | Teilweise/versioniert | `/srv/appfactory/app-incubator` hat Publish/Sync/Fleet-Code; initialer Source-Seed liegt in `git@github.com:rglas/appfactory.git`, Deploy-/Drift-Gates fehlen noch |
 | Managed-Sync-Grenze | Teilweise | Dokumentiert und guardrailed, Repo-lokale Manifest-Erzeugung fuer Published Repos fehlt |
 | CI-Automation | Teilweise, verbessert | GitHub Actions Workflow existiert; Emulator/Lint/Perf/Security fehlen |
 | Test-Automation | Teilweise | Unit Tests plus Screenshot-Source-Set; keine Default-Screenshot-/Emulator-Gates |
@@ -69,7 +69,7 @@ Es fehlt noch ein versioniertes, reproduzierbares operatives Produktionssystem u
 
 Die bisherige Arbeit hat das Repository von einem Seed zu einem buildbaren Platform-Template entwickelt. Stark waren vor allem Architekturregeln, modulare Template-App, Foundation-Splitting, Generator-Ausbau, Quality-Gates und Release-/Sync-Guardrails.
 
-Der zentrale Schwachpunkt ist nicht mehr, dass Fleet-/Sync-Infrastruktur gar nicht existiert. Sie existiert im NUC-Setup und in der Live-Runtime. Der Schwachpunkt ist, dass sie ausserhalb des versionierten Template-Repositories liegt, `../appfactory-setup` kein Git-Repository ist und die dortige Kopie gegenueber `/srv/appfactory/app-incubator` veraltet wirkt. Fuer 100+ Apps muessen Fleet Sync, Artifact Publishing, Kompatibilitaetstests und Release-Automation als versionierte Source, Tests und CI-Gates existieren.
+Der zentrale Schwachpunkt ist nicht mehr, dass Fleet-/Sync-Infrastruktur gar nicht existiert. Sie existiert im NUC-Setup und in der Live-Runtime und wurde jetzt als initialer Source-Seed nach `git@github.com:rglas/appfactory.git` ueberfuehrt. Der verbleibende Schwachpunkt ist die operative Reproduzierbarkeit: Deploy-Prozess, Drift-Checks, CI-Gates und klare Ownership zwischen Template-Repo und Incubator-Repo muessen noch etabliert werden.
 
 Der zweite Schwachpunkt ist die Testtiefe. Die vorhandenen Tests beweisen Kernlogik und Build-Gesundheit. Sie beweisen noch nicht, dass generierte App-Repositories selbststaendig bauen, dass UI-Flows im Emulator funktionieren, dass Screenshots stabil verglichen werden, dass Release-Varianten bauen oder dass Performance-Budgets eingehalten werden.
 
@@ -81,7 +81,7 @@ Der dritte Schwachpunkt ist die operative Skalierung. Ein Template fuer 100+ App
 - GitHub Actions Workflow `.github/workflows/ci.yml` mit JDK 21, Android SDK 36, Gradle-Verifikation, App-Generator-Tests und Guardrail-Report-Artefakt hinzugefuegt.
 - `docs/CI_CD.md`, `docs/quality-gates.md` und `README.md` auf den einheitlichen Verifikationspfad aktualisiert.
 - Diese Senior-Architect-Readiness-Review als belastbares Referenzdokument hinzugefuegt.
-- `../appfactory-setup` und `/srv/appfactory/app-incubator` in die Bewertung einbezogen. Ergebnis: operative Infrastruktur ist weiter als das Template-Repo allein zeigt, muss aber versioniert und mit Tests/Deploy-Pfad konsolidiert werden.
+- `../appfactory-setup` und `/srv/appfactory/app-incubator` in die Bewertung einbezogen. Ergebnis: operative Infrastruktur ist weiter als das Template-Repo allein zeigt. Der aktuelle Stand wurde als initialer Incubator-Source-Seed nach `git@github.com:rglas/appfactory.git` ueberfuehrt; Deploy-/Drift-Gates bleiben offen.
 
 ## Empfohlene naechste Milestones
 
@@ -98,4 +98,4 @@ Der dritte Schwachpunkt ist die operative Skalierung. Ein Template fuer 100+ App
 - Release-Build-Verifikation, Lint/Static Analysis, Dependency Scanning und Security-Scan-Reporting einfuehren.
 
 5. Milestone 17: Fleet-System-Reproduzierbarkeit.
-- App-Incubator-/Fleet-Registry-Source, Schemas, systemd/nginx/config Templates und Tests in ein versioniertes Repo holen. Entweder als Modul/Ordner in diesem Platform-Repo oder als zwingendes Companion-Repo mit versionierten Interface Contracts. Dabei den aktuellen `/srv/appfactory/app-incubator`-Stand gegen `../appfactory-setup` konsolidieren.
+- `git@github.com:rglas/appfactory.git` als zwingendes Companion-Repo fuer App-Incubator-/Fleet-Registry-Source betreiben. Naechster Schritt: Deploy-Skripte, Drift-Checks, CI-Erweiterung und versionierte Interface Contracts zwischen Template-Repo und Incubator-Repo.
