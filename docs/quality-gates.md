@@ -41,6 +41,7 @@ Expected policy:
 - `compileSdk = 36`.
 - `targetSdk = 36`.
 - `minSdk = 26`.
+- Version floors and expected SDK levels are enforced by `docs/platform-version-floor.properties`.
 - If API 36 is missing, install `platforms;android-36` and `build-tools;36.0.0`.
 - For template-sync work, verify that managed-file manifests exclude `apps/<slug>/**` and build outputs.
 

@@ -31,4 +31,5 @@
 ## Release Guardrails
 
 - Do not silently change compileSdk/targetSdk/minSdk or JDK/Kotlin/AGP without doc updates.
+- Keep `docs/platform-version-floor.properties` aligned with intentional toolchain upgrades.
 - Preserve app-specific code boundaries during sync (`apps/<slug>/**` excluded from managed updates).

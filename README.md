@@ -92,6 +92,7 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 - [Product ID Conventions](docs/product-id-conventions.md)
 - [Security Baseline](docs/security-baseline.md)
 - [Quality Gates](docs/quality-gates.md)
+- [Platform Version Floor Policy](docs/platform-version-floor.properties)
 - [CI/CD](docs/CI_CD.md)
 - [AI Coder Guide](docs/AI_CODER_GUIDE.md)
 - [Bootstrap Report](docs/BOOTSTRAP_REPORT.md)
@@ -122,4 +123,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 8: complete (checkpoint). Added foundation `security-api`, `network-api`, and `common-model` modules with tests.
 - Milestone 9: complete (checkpoint). Added template screenshot-test coverage and Gradle-enforced release/sync guardrail checks.
 - Milestone 10: complete (checkpoint). Added `foundation:core-datastore` and `foundation:core-navigation` modules with tests.
-- Next milestone: release hardening follow-up (compatibility/version floor guardrails + reporting quality).
+- Milestone 11: complete (checkpoint). Added explicit version-floor policy with typed release/sync guardrail enforcement.
+- Next milestone: release/sync reporting quality hardening.

@@ -63,11 +63,10 @@ Remaining golden-path gaps:
 
 ## Recommended Next Milestone
 
-Milestone 10 should focus on **Foundation Depth Follow-up**.
+Milestone 12 should focus on **Release and Sync Reporting Hardening**.
 
 Remaining scope:
 
-- Expand foundation module coverage based on generated-app demand (`datastore` and app-agnostic `navigation` next).
-- Continue fleet release/sync hardening and reporting quality.
+- Continue fleet release/sync hardening and reporting quality with machine-readable outputs.
 
 Do not start real billing, real auth, real analytics providers, or real network integrations in this milestone.
