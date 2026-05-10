@@ -12,6 +12,11 @@ Security-sensitive platform behavior must be centralized and replaceable. App co
 - Keep debug tools out of release builds.
 - Treat analytics and crash reporting as consent-aware integrations where law or product policy requires it.
 
+## Baseline Automation
+
+- Secret baseline scan: `bash tools/security/check_no_secrets.sh`
+- Dependency version baseline scan: `python3 tools/security/check_dependency_versions.py`
+
 ## Billing Security Rules
 
 - No purchase token may be logged.
@@ -22,4 +27,3 @@ Security-sensitive platform behavior must be centralized and replaceable. App co
 - Refunds, revocations, pending purchases and expired subscriptions must be handled by the entitlement layer.
 - Debug billing tools must not be enabled in release builds.
 - Premium state must fail closed when purchase state is unknown and no reliable cached entitlement exists.
-

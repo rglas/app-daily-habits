@@ -65,6 +65,9 @@ javac -version
 ./gradlew --version
 ./gradlew appFactoryVerify
 python3 -m unittest tools/app-generator/tests/test_generate_app.py
+python3 -m unittest tools/security/tests/test_check_dependency_versions.py
+python3 tools/security/check_dependency_versions.py
+bash tools/security/check_no_secrets.sh
 # optional when an emulator/device is running:
 bash tools/smoke/run_template_ui_smoke.sh
 git diff --check

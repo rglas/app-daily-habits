@@ -7,6 +7,8 @@ Quality gates keep generated apps aligned with the shared platform architecture.
 - Code compiles.
 - Unit tests for changed behavior pass.
 - Lint/static analysis pass where configured.
+- Dependency version baseline scan passes (`tools/security/check_dependency_versions.py`).
+- Secret baseline scan passes (`tools/security/check_no_secrets.sh`).
 - New platform decisions that affect many apps have documentation and an ADR.
 - New modules follow dependency rules from [Architecture](architecture.md).
 - Provider SDKs are hidden behind platform abstractions for fleet-critical services.
