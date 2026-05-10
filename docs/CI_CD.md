@@ -10,10 +10,17 @@
 
 1. Validate environment (`java -version`, `./gradlew --version`).
 2. Run platform checks:
-   - `./gradlew projects`
-   - `./gradlew test`
-   - `./gradlew :apps:template-app:app:assembleDebug`
-3. Optional static checks when configured (`lint`, `detekt`, `ktlintCheck`).
+   - `./gradlew appFactoryVerify`
+   - `python3 -m unittest tools/app-generator/tests/test_generate_app.py`
+3. Upload `build/reports/guardrails/release-sync-guardrails.json` for release/sync audit visibility.
+4. Optional static checks when configured (`lint`, `detekt`, `ktlintCheck`).
+
+## Repository CI Workflow
+
+The repo-local GitHub Actions workflow lives at `.github/workflows/ci.yml`.
+
+It configures JDK 21, installs Android SDK 36 packages, runs `./gradlew appFactoryVerify`,
+runs app-generator tests, and uploads the guardrail report artifact.
 
 ## Publish and Fleet Lifecycle
 

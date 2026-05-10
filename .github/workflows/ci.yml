@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  verify:
+    name: Verify App Factory Template
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Gradle verification
+        run: ./gradlew appFactoryVerify
+
+      - name: Run app generator tests
+        run: python3 -m unittest tools/app-generator/tests/test_generate_app.py
+
+      - name: Upload guardrail report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-sync-guardrails
+          path: build/reports/guardrails/release-sync-guardrails.json
+          if-no-files-found: warn

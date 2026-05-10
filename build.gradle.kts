@@ -280,8 +280,21 @@ val verifyReleaseSyncGuardrails by tasks.registering(VerifyReleaseSyncGuardrails
     reportFile.set(layout.buildDirectory.file("reports/guardrails/release-sync-guardrails.json"))
 }
 
+tasks.register("appFactoryVerify") {
+    group = "verification"
+    description = "Runs the baseline App Factory verification suite for local and CI checks."
+    dependsOn(
+        "projects",
+        ":apps:template-app:app:assembleDebug",
+        "verifyReleaseSyncGuardrails",
+    )
+}
+
 subprojects {
     tasks.withType<Test>().configureEach {
         dependsOn(rootProject.tasks.named("verifyReleaseSyncGuardrails"))
+    }
+    rootProject.tasks.named("appFactoryVerify") {
+        dependsOn(tasks.matching { it.name == "test" })
     }
 }

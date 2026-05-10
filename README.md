@@ -63,10 +63,8 @@ On Linux/macOS:
 java -version
 javac -version
 ./gradlew --version
-./gradlew clean build
-./gradlew :sample-app:assembleDebug
-./gradlew :apps:template-app:app:assembleDebug
-./gradlew test
+./gradlew appFactoryVerify
+python3 -m unittest tools/app-generator/tests/test_generate_app.py
 git diff --check
 git status
 ```
@@ -94,6 +92,7 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 - [Quality Gates](docs/quality-gates.md)
 - [Platform Version Floor Policy](docs/platform-version-floor.properties)
 - [CI/CD](docs/CI_CD.md)
+- [Senior Architect Readiness Review](docs/architecture-readiness-review-2026-05-10.md)
 - [AI Coder Guide](docs/AI_CODER_GUIDE.md)
 - [Bootstrap Report](docs/BOOTSTRAP_REPORT.md)
 - [Final Delivery Report](docs/FINAL_BOOTSTRAP_DELIVERY_REPORT.md)
@@ -103,10 +102,8 @@ Do not create a paired `.pro` package ID unless a future accepted ADR explicitly
 
 ## Deferred Implementation
 
-The real billing implementation is out of scope for the current milestone. Future milestones may add:
+The real billing provider implementation is out of scope for the current milestone. Current platform billing work is limited to API and entitlement abstractions. Future milestones may add:
 
-- `platform:billing-api`
-- `platform:entitlement`
 - `platform:paywall`
 - `platform:billing-googleplay`
 - optional RevenueCat or backend-backed entitlement validation
@@ -125,4 +122,5 @@ The real billing implementation is out of scope for the current milestone. Futur
 - Milestone 10: complete (checkpoint). Added `foundation:core-datastore` and `foundation:core-navigation` modules with tests.
 - Milestone 11: complete (checkpoint). Added explicit version-floor policy with typed release/sync guardrail enforcement.
 - Milestone 12: complete (checkpoint). Added machine-readable release/sync guardrail report output for CI/audit.
-- Next milestone: fleet-level sync/reporting parity in app-incubator service and UI.
+- Senior Architect readiness review: complete (checkpoint). The repo is confirmed as a strong platform seed, not yet the full 100+ app operating architecture.
+- Next milestone: generated-app fixture verification, with parallel consolidation of the App Incubator runtime source.

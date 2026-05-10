@@ -23,10 +23,8 @@ Run these commands before reporting completion for build, SDK, or dependency wor
 java -version
 javac -version
 ./gradlew --version
-./gradlew clean build
-./gradlew :sample-app:assembleDebug
-./gradlew :apps:template-app:app:assembleDebug
-./gradlew test
+./gradlew appFactoryVerify
+python3 -m unittest tools/app-generator/tests/test_generate_app.py
 git diff --check
 git status
 ```

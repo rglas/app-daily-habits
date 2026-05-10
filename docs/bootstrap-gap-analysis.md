@@ -19,6 +19,8 @@ What is strong today:
 What is not yet true:
 
 - Several foundation modules from the bootstrap prompt are still only planned, not implemented.
+- The repository is not yet the full 100+ app operating architecture. Generated-app verification, artifact publishing, emulator/UI gates, performance gates, security/dependency scans, and reproducible fleet infrastructure remain open.
+- The latest App Incubator runtime under `/srv/appfactory/app-incubator` is ahead of the sibling `../appfactory-setup` source snapshot and is not versioned in this repository.
 
 ## Acceptance Matrix
 
@@ -61,12 +63,20 @@ Remaining golden-path gaps:
 - Optional follow-up: automatic or assisted `settings.gradle.kts` registration safeguards.
 - Broader navigation/persistence foundations for future generated app scale.
 
-## Recommended Next Milestone
+## Recommended Next Milestones
 
-Milestone 13 should focus on **Fleet Reporting and Operational Parity**.
+Milestone 13 should focus on **Generated-App Fixture Verification**.
 
 Remaining scope:
 
-- Continue fleet release/sync hardening in the live app-incubator backend/UI with parity to repo-local guardrails.
+- Generate a disposable app from `tools/app-generator/` during CI or tests.
+- Validate that the generated module structure, package rewrite, managed-file metadata expectations, and settings include guidance remain correct.
+- Prefer an isolated fixture project or structural validation first, then graduate to a full generated-app Gradle build.
+
+Milestone 14 should focus on **Artifact Publishing** so generated app repositories can consume versioned internal platform artifacts instead of local source modules.
+
+Milestone 15 should focus on **Emulator/UI and Screenshot Baselines** so template app flows and visual regressions are checked by automation.
+
+Parallel infrastructure hardening should consolidate the current `/srv/appfactory/app-incubator` runtime implementation into versioned source. `../appfactory-setup` documents the NUC setup and contains an older App Incubator snapshot, but it is not a Git repository and does not currently provide reproducible source for all live publish/sync/fleet/emulator-smoke behavior.
 
 Do not start real billing, real auth, real analytics providers, or real network integrations in this milestone.

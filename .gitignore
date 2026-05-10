@@ -6,3 +6,5 @@ local.properties
 *.iml
 .idea/
 .toolchains/
+__pycache__/
+*.pyc
