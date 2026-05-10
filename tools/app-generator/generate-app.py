@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 from pathlib import Path
@@ -12,6 +13,8 @@ PACKAGE_PATTERN = re.compile(r"^[a-zA-Z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$
 TEMPLATE_BASE_PACKAGE = "de.robertglas.apps.template"
 TEMPLATE_APP_ID = "template"
 TEMPLATE_DISPLAY_NAME = "AppFactory Template"
+SETTINGS_MARKER_START = "// app-generator includes start"
+SETTINGS_MARKER_END = "// app-generator includes end"
 
 
 def validate_slug(value: str) -> str:
@@ -128,13 +131,14 @@ def write_todo(app_dir: Path, slug: str) -> None:
                 "",
                 "2. Verify `applicationId`, display name, and app-specific copy.",
                 "3. Add privacy links, support links, and release config.",
+                "4. Validate `.appfactory/appfactory.json` and `.appfactory/managed-files.txt` seed files.",
                 (
-                    "4. Run `./gradlew test`, "
+                    "5. Run `./gradlew test`, "
                     f"`./gradlew :apps:{slug}:app:assembleDebug`, and "
                     f"`./gradlew :apps:{slug}:app:validateDebugScreenshotTest` "
                     f"after recording references with `./gradlew :apps:{slug}:app:updateDebugScreenshotTest`."
                 ),
-                "5. Verify managed-file manifest before publishing.",
+                "6. Verify managed-file manifest before publishing.",
                 "",
             ],
         ),
@@ -142,8 +146,58 @@ def write_todo(app_dir: Path, slug: str) -> None:
     )
 
 
+def write_appfactory_seed(app_dir: Path, slug: str, package_name: str) -> None:
+    metadata_dir = app_dir / ".appfactory"
+    metadata_dir.mkdir(parents=True, exist_ok=True)
+
+    metadata = {
+        "app_slug": slug,
+        "package_name": package_name,
+        "template_source": "apps/template-app",
+        "managed_files_manifest": ".appfactory/managed-files.txt",
+        "managed_files_mode": "seed",
+    }
+    (metadata_dir / "appfactory.json").write_text(
+        json.dumps(metadata, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (metadata_dir / "managed-files.txt").write_text("", encoding="utf-8")
+
+
+def patch_settings_registration_block(settings_file: Path, include_lines: list[str]) -> None:
+    if not settings_file.exists():
+        raise SystemExit(f"Settings file does not exist: {settings_file}")
+
+    text = settings_file.read_text(encoding="utf-8")
+    block = "\n".join([SETTINGS_MARKER_START, *include_lines, SETTINGS_MARKER_END]) + "\n"
+
+    if SETTINGS_MARKER_START in text and SETTINGS_MARKER_END in text:
+        start_index = text.index(SETTINGS_MARKER_START)
+        end_index = text.index(SETTINGS_MARKER_END, start_index) + len(SETTINGS_MARKER_END)
+        replacement = block.rstrip("\n")
+        updated = f"{text[:start_index]}{replacement}{text[end_index:]}"
+        if not updated.endswith("\n"):
+            updated += "\n"
+    else:
+        base = text if text.endswith("\n") else text + "\n"
+        updated = f"{base}\n{block}"
+
+    settings_file.write_text(updated, encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Create a generated app folder from template modules")
+    parser.add_argument(
+        "--settings-registration-mode",
+        choices=("manual", "patch"),
+        default="manual",
+        help="How to register generated modules in settings.gradle.kts (default: manual).",
+    )
+    parser.add_argument(
+        "--settings-file",
+        default=None,
+        help="Optional settings.gradle.kts path used when --settings-registration-mode=patch.",
+    )
     parser.add_argument("slug", type=validate_slug)
     parser.add_argument("package_name", type=validate_package)
     args = parser.parse_args()
@@ -162,11 +216,18 @@ def main() -> int:
     relocate_kotlin_package_dirs(app_dir, args.package_name)
     write_app_readme(app_dir, args.slug, args.package_name)
     write_todo(app_dir, args.slug)
+    write_appfactory_seed(app_dir, args.slug, args.package_name)
 
-    includes = "\n".join(include_lines_for_slug(args.slug))
+    include_lines = include_lines_for_slug(args.slug)
+    includes = "\n".join(include_lines)
     print(f"Created {app_dir.relative_to(repo_root)}")
-    print("Add module includes to settings.gradle.kts:")
-    print(includes)
+    if args.settings_registration_mode == "patch":
+        settings_file = Path(args.settings_file) if args.settings_file else repo_root / "settings.gradle.kts"
+        patch_settings_registration_block(settings_file, include_lines)
+        print(f"Patched settings includes in {settings_file}")
+    else:
+        print("Add module includes to settings.gradle.kts:")
+        print(includes)
     return 0
 
 
