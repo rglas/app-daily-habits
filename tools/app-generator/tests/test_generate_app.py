@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -85,6 +87,92 @@ class GeneratorTests(unittest.TestCase):
             self.assertIn("./gradlew :apps:premium-counter:app:assembleDebug", todo_text)
             self.assertIn("./gradlew :apps:premium-counter:app:updateDebugScreenshotTest", todo_text)
             self.assertIn("./gradlew :apps:premium-counter:app:validateDebugScreenshotTest", todo_text)
+
+    def test_fixture_generation_from_real_template(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            fixture_root = Path(tmp_dir) / "fixture-repo"
+            (fixture_root / "apps").mkdir(parents=True, exist_ok=True)
+            shutil.copytree(repo_root / "tools", fixture_root / "tools")
+            shutil.copytree(repo_root / "apps" / "template-app", fixture_root / "apps" / "template-app")
+
+            result = subprocess.run(
+                [
+                    "python3",
+                    str(fixture_root / "tools" / "app-generator" / "generate-app.py"),
+                    "fixture-demo",
+                    "com.roxxor.apps.fixturedemo",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(0, result.returncode, msg=result.stderr)
+
+            generated_root = fixture_root / "apps" / "fixture-demo"
+            expected_modules = {
+                "app",
+                "feature/onboarding",
+                "feature/home",
+                "feature/settings",
+                "domain/model",
+                "domain/usecase",
+                "data/repository",
+                "data/local",
+                "navigation",
+                "config",
+            }
+            for relative in expected_modules:
+                self.assertTrue((generated_root / relative).exists(), relative)
+
+            main_activity = (
+                generated_root
+                / "app"
+                / "src"
+                / "main"
+                / "kotlin"
+                / "com"
+                / "roxxor"
+                / "apps"
+                / "fixturedemo"
+                / "app"
+                / "MainActivity.kt"
+            )
+            screenshot_test = (
+                generated_root
+                / "app"
+                / "src"
+                / "screenshotTest"
+                / "kotlin"
+                / "com"
+                / "roxxor"
+                / "apps"
+                / "fixturedemo"
+                / "app"
+                / "TemplateAppPreviewScreenshotTest.kt"
+            )
+            self.assertTrue(main_activity.exists())
+            self.assertTrue(screenshot_test.exists())
+            self.assertFalse(
+                (
+                    generated_root
+                    / "app"
+                    / "src"
+                    / "screenshotTest"
+                    / "kotlin"
+                    / "de"
+                    / "robertglas"
+                    / "apps"
+                    / "template"
+                ).exists(),
+            )
+
+            todo_text = (generated_root / "TODO.md").read_text(encoding="utf-8")
+            for include_line in self.module.include_lines_for_slug("fixture-demo"):
+                self.assertIn(include_line, todo_text)
+
+            self.assertTrue((generated_root / "README.md").exists())
+            self.assertIn("Created apps/fixture-demo", result.stdout)
 
 
 if __name__ == "__main__":

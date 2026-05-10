@@ -80,8 +80,9 @@ def relocate_kotlin_package_dirs(app_dir: Path, package_name: str) -> None:
     old_parts = TEMPLATE_BASE_PACKAGE.split(".")
     new_parts = package_name.split(".")
     for src_dir in app_dir.rglob("src"):
-        for source_set in ("main", "test", "androidTest"):
-            kotlin_root = src_dir / source_set / "kotlin"
+        source_set_dirs = [path for path in src_dir.iterdir() if path.is_dir()]
+        for source_set_dir in source_set_dirs:
+            kotlin_root = source_set_dir / "kotlin"
             if not kotlin_root.exists():
                 continue
             old_dir = kotlin_root.joinpath(*old_parts)
