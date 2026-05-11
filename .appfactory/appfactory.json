@@ -1,0 +1,11 @@
+{
+  "job_id": "c0f3b8260686431b8af9ca3a40689a23",
+  "app_slug": "daily-habits",
+  "generated_at": "2026-05-11T22:16:43+00:00",
+  "template_repo": "git@github.com:rglas/android-appfactory-template.git",
+  "template_source": "git@github.com:rglas/android-appfactory-template.git",
+  "template_commit": "246929e310d0490326a6d5573a933a681864787d",
+  "platform_version": "246929e310d0490326a6d5573a933a681864787d",
+  "managed_files_manifest": ".appfactory/managed-files.txt",
+  "managed_files_count": 177
+}

@@ -48,3 +48,16 @@ include(":apps:template-app:data:repository")
 include(":apps:template-app:data:local")
 include(":apps:template-app:navigation")
 include(":apps:template-app:config")
+
+// app-generator includes start
+include(":apps:daily-habits:app")
+include(":apps:daily-habits:feature:onboarding")
+include(":apps:daily-habits:feature:home")
+include(":apps:daily-habits:feature:settings")
+include(":apps:daily-habits:domain:model")
+include(":apps:daily-habits:domain:usecase")
+include(":apps:daily-habits:data:repository")
+include(":apps:daily-habits:data:local")
+include(":apps:daily-habits:navigation")
+include(":apps:daily-habits:config")
+// app-generator includes end

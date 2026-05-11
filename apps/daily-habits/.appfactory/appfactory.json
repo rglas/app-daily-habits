@@ -1,0 +1,7 @@
+{
+  "app_slug": "daily-habits",
+  "package_name": "de.robertglas.apps.dailyhabits",
+  "template_source": "apps/template-app",
+  "managed_files_manifest": ".appfactory/managed-files.txt",
+  "managed_files_mode": "seed"
+}
